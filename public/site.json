@@ -48,6 +48,7 @@
           { "name": "Raijin CTF 2026", "points": 3100 },
           { "name": "Owasp Cebu 2025", "points": 500 },
           { "name": "TUCTF 2026", "points": 100 },
+          { "name": "Hack.LU", "points": 5300 },
           { "name": "Asean StartQuest CTF Japan 2026", "points": 4500 }
         ],
         "photo": "avatars/kestrel.svg",
@@ -60,7 +61,7 @@
       {
         "name": "Ekzd",
         "events": [
-          { "name": "Hack4Gov5 2026", "points": 0 }
+          { "name": "Hack4Gov5" }
         ],
         "photo": "avatars/vega.svg",
         "role": "Member",
@@ -72,7 +73,7 @@
       {
         "name": "sudo",
         "events": [
-          { "name": "Hack4Gov5 2026", "points": 200 }
+          { "name": "Hack4Gov5", "points": 200 }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
@@ -84,7 +85,7 @@
       {
         "name": "alexs",
         "events": [
-          { "name": "Hack4Gov5 2026", "points": 0 }
+          { "name": "Hack4Gov5" }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
@@ -161,10 +162,11 @@
     "text": "Experience of all members in one.",
     "columns": ["#", "Event Name", "Year", "Points"],
     "results": [
-      { "place": 1, "name": "Skyline CTF", "year": 2026, "points": null, "url": "" },
-      { "place": 2, "name": "Summit CTF", "year": 2026, "points": null, "url": "" },
-      { "place": 3, "name": "Nightfall CTF", "year": 2025, "points": null, "url": "" },
-      { "place": 8, "name": "Orbit CTF", "year": 2025, "points": null, "url": "" }
+      { "place": 8, "name": "Hack4Gov5", "year": 2026, "points": null, "url": "" },
+      { "place": 31, "name": "Raijin CTF", "year": 2026, "points": null, "url": "" },
+      { "place": 7, "name": "Owasp Cebu CTF", "year": 2025, "points": null, "url": "" },
+      { "place": 97, "name": "TUCTF", "year": 2026, "points": null, "url": "" },
+      { "place": 40, "name": "Asean StartQuest CTF Japan 2026", "year": 2026, "points": null, "url": "" }
     ]
   },
   "join": {
