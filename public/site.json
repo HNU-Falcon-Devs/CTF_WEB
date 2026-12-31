@@ -1,0 +1,134 @@
+{
+  "name": "Falcon Devs",
+  "prompt": "root@falcon:~$",
+  "tagline": "International CTF Team — Ready for battle",
+  "actions": [
+    "Our Achievements",
+    "Join Us"
+  ],
+  "terminal": "Terminal",
+  "skip": "Skip intro",
+  "autoIntro": true,
+  "introSound": "eagle.mp3",
+  "volume": 0.95,
+  "nav": [
+    "Home",
+    "About",
+    "Team",
+    "Achievements",
+    "Blog",
+    "Join",
+    "Contact"
+  ],
+  "about": {
+    "title": "About Falcon Devs",
+    "text": "We're a Capture the Flag team. We take apart unfamiliar systems, solve puzzles together and publish what we learn.",
+    "skills": [
+      "Web",
+      "Cryptography",
+      "Forensics",
+      "Reverse Engineering",
+      "Pwn",
+      "OSINT"
+    ]
+  },
+  "team": {
+    "title": "Team Members",
+    "text": "Sample roster",
+    "members": [
+      [
+        "Kestrel",
+        "Captain · Web",
+        "I build web challenges and coordinate our competition weekends."
+      ],
+      [
+        "Vega",
+        "Reverse Engineering",
+        "I work on binary puzzles and write up our solutions."
+      ],
+      [
+        "Echo",
+        "Forensics",
+        "I piece together timelines from logs and file metadata."
+      ]
+    ]
+  },
+  "achievements": {
+    "title": "Hall of Fame",
+    "text": "Sample results",
+    "stats": {
+      "1st Place": 1,
+      "2nd Place": 1,
+      "3rd Place": 1,
+      "CTFs Played": 4,
+      "Prize Money": "$0"
+    },
+    "results": [
+      [
+        "1st",
+        "Skyline CTF",
+        "2026"
+      ],
+      [
+        "2nd",
+        "Summit CTF",
+        "2026"
+      ],
+      [
+        "3rd",
+        "Nightfall CTF",
+        "2025"
+      ],
+      [
+        "8th",
+        "Orbit CTF",
+        "2025"
+      ]
+    ]
+  },
+  "blog": {
+    "title": "Blog & Writeups",
+    "text": "Team notes and competition writeups",
+    "all": "All posts",
+    "posts": [
+      {
+        "slug": "first-ctf",
+        "title": "Your first team CTF",
+        "tag": "Guide",
+        "body": "Pick one challenge that interests you and post its name in the team channel. Pair up with someone who wants to learn the same category.\n\nKeep a shared note with the challenge description, your observations and what you tried. When you get stuck, those notes give a teammate a place to start."
+      },
+      {
+        "slug": "field-notes",
+        "title": "From field notes to a writeup",
+        "tag": "Team",
+        "body": "Start with the observation that made the puzzle click. Explain how you tested the idea and include enough context for a teammate to follow along.\n\nBefore publishing, check the event rules and remove any private details."
+      }
+    ]
+  },
+  "join": {
+    "title": "Join Falcon Devs",
+    "text": "Tell us what you enjoy solving, when you're available and one thing you'd like to learn with the team.",
+    "skills": [
+      "Curiosity",
+      "Technical skills",
+      "Teamwork"
+    ]
+  },
+  "contact": {
+    "title": "Get in touch",
+    "text": "For recruitment and collaboration",
+    "email": "team@example.com",
+    "links": {
+      "CTFtime": "",
+      "GitHub": "",
+      "X": "",
+      "LinkedIn": ""
+    }
+  },
+  "legal": {
+    "Privacy Policy": "This site uses no analytics or cookies. Your hosting provider may log requests.",
+    "Terms of Service": "Use the material for learning and in environments where you have permission.",
+    "Responsible Disclosure": "Please report security concerns privately to our team email."
+  },
+  "status": "Active"
+}

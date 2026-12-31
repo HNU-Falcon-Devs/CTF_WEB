@@ -1,0 +1,93 @@
+@font-face{font-family:Jersey;src:url(jersey.ttf)}
+:root{--purple:#c08aff;--edge:#502780;--ink:#080510;color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:75px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:#fcfaff;font:15px/1.6 Consolas,monospace}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;transition:color .2s,background .2s,box-shadow .2s}
+button{background:none;border:0;padding:0}
+a:hover,button:hover,nav a.active,strong,h1 span,h2 span,footer b{color:var(--purple)}
+header,nav,.brand,.buttons,.buttons a,#terminal,footer{display:flex;align-items:center}
+header{position:fixed;inset:0 0 auto;z-index:3;height:76px;background:#080510f5;border-bottom:1px solid #311c50;padding:0 5%;justify-content:space-between}
+.brand{font:32px Jersey;gap:11px;white-space:nowrap}
+.brand img{width:34px}
+nav{gap:clamp(16px,2.4vw,45px);font-size:14px;color:#d1c7e0}
+nav a{position:relative}
+nav a.active:after{content:'';position:absolute;inset:auto 0 -9px;height:2px;background:var(--purple)}
+#menu{display:none}
+#terminal{border:1px solid #7243ad;color:var(--purple);padding:7px 15px;gap:9px;border-radius:5px;font-size:14px}
+#home{height:100svh;min-height:620px;position:relative;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse 66% 36% at 50% 98%,#7627ce,transparent),radial-gradient(ellipse at center,#290e4b 0%,#10061e 46%,#05020c 85%)}
+#woods,#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#sky{mask-image:radial-gradient(ellipse 48% 58%,transparent 22%,#0009 75%,black),linear-gradient(black,transparent 88%);mask-composite:intersect}
+canvas{image-rendering:pixelated}
+.hero{text-align:center;padding-top:32px;width:100%}
+.bird{filter:drop-shadow(0 0 23px #ac55ff40)}
+#eagle{width:clamp(175px,min(32vh,32vw),310px);display:block;margin:auto}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(86px,min(13.3vw,20vh),210px)/.88 Jersey;text-shadow:0 5px #524076,0 0 35px #954cff26}
+h1 span{text-shadow:0 5px #5d21ac,0 0 40px #aa48ff55}
+.prompt{margin:24px auto 35px;font-size:clamp(14px,1.18vw,18px);color:#f3ebff}
+.prompt i{display:inline-block;width:9px;height:1em;vertical-align:-2px;background:var(--purple);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.buttons{justify-content:center;gap:16px}
+.buttons a{background:#170b29eb;color:var(--purple);border:1px solid var(--purple);border-radius:5px;height:49px;padding:0 26px;gap:11px;font-weight:bold}
+.buttons .primary{background:var(--purple);color:#18082f;box-shadow:0 0 24px #b068ff33}
+.buttons a:hover,#terminal:hover{box-shadow:0 0 22px #b068ff66}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#pause,.down{position:absolute;bottom:28px;color:var(--purple)}
+.waiting :is(header,.hero,.down,#pause,footer,main section:not(#home)){display:none}
+.waiting #home{min-height:0}
+#enter:not([hidden]){position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;z-index:4;touch-action:manipulation}
+#enter #eagle{width:min(56.667vw,54.4svh,408px);animation:beacon 2.4s ease-in-out infinite alternate,hoverBird 3.8s ease-in-out infinite}
+@keyframes hoverBird{50%{transform:translateY(-3%)}}
+@keyframes beacon{from{filter:drop-shadow(0 0 14px #a654ff66)}to{filter:drop-shadow(0 0 32px #b965ffbb)}}
+#enter:is(:hover,:focus-visible){filter:drop-shadow(0 0 14px #d9aeff99)}
+#enter:focus-visible{outline:2px solid var(--purple);outline-offset:6px}
+#pause{right:4%;width:32px;height:32px;border:1px solid var(--edge);border-radius:5px}
+.down{left:calc(50% - 12px);animation:float 2s infinite ease-in-out}
+.down svg{width:24px;height:24px}
+@keyframes float{50%{transform:translateY(6px)}}
+.still *{animation:none}
+html:has(.waiting,#intro:not([hidden])){overflow:hidden;scrollbar-gutter:stable}
+#intro{position:fixed;inset:0;z-index:5;background:#090314;display:grid;place-items:center;animation:dim .55s ease-out}
+@keyframes dim{from{background:transparent}}
+#intro[hidden]{display:none}
+#swarm{width:min(100vw,96svh,720px);background:radial-gradient(circle,#43168159,transparent 63%);image-rendering:auto}
+#intro button{position:absolute;bottom:6%;right:6%;color:var(--purple)}
+main section:not(#home),footer{max-width:1120px;margin:auto;padding:90px 5%;border-top:1px solid #311c50}
+h2{font:normal clamp(48px,6vw,80px)/1 Jersey}
+h3{font-size:20px}
+p{white-space:pre-line;margin:18px 0 28px;color:#cdc1dd;max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:14px;margin:24px 0}
+.card,dialog{background:#140d22;border:1px solid var(--edge);border-radius:6px;padding:22px;text-align:left}
+.card strong{display:block;font:32px Jersey}
+button.card:hover{border-color:var(--purple);background:#25113c}
+.row,footer{display:flex;gap:20px;flex-wrap:wrap}
+.row{padding:14px 0;border-bottom:1px solid var(--edge)}
+.row :last-child{margin-left:auto}
+.link{display:inline-block;margin:10px 20px 0 0;color:var(--purple);text-decoration:underline;text-underline-offset:5px}
+footer{font-size:13px;color:#cdc1dd}
+dialog{width:min(640px,94vw);padding:38px;color:white;overflow-wrap:anywhere}
+dialog::backdrop{background:#000c}
+.close{position:absolute;right:15px;top:5px;font-size:26px}
+input{background:transparent;color:var(--purple);border:none;outline:none;font:inherit;width:100%;min-width:0}
+form{display:flex;gap:10px;white-space:nowrap}
+@media(max-width:970px){
+header{height:64px;gap:18px}
+#terminal{margin-left:auto}
+#menu{display:block;font-size:21px}
+nav{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--ink);padding:25px;flex-direction:column}
+nav.open{display:flex}
+}
+@media(max-width:650px){
+.brand{font-size:26px}.brand img{width:28px}
+#terminal span{display:none}
+#terminal{padding:5px 10px}
+h1{font-size:19vw}
+#eagle{width:min(54vw,230px)}
+.prompt{font-size:clamp(11px,3.38vw,15px);margin:22px auto 26px}
+.prompt strong{display:block}
+.buttons{gap:9px}
+.buttons a{padding:0 3vw;gap:6px;font-size:3.4vw;height:45px}
+.buttons svg{width:16px}
+dialog{padding:30px 18px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}

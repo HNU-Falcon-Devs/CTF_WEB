@@ -1,0 +1,223 @@
+const ids=['home','about','team','achievements','blog','join','contact']
+const modal=$('dialog'),article=$('article'),intro=$('#intro'),sound=$('audio')
+function add(parent,tag,text,cls){
+  const el=document.createElement(tag)
+  if(text!=null)el.textContent=text
+  if(cls)el.className=cls
+  parent.append(el)
+  return el
+}
+function link(parent,label,href){
+  const a=add(parent,'a',label,'link')
+  a.href=href
+  return a
+}
+function show(title,body){
+  article.replaceChildren()
+  add(article,'h3',title)
+  if(body)add(article,'p',body)
+  modal.showModal()
+  modal.scrollTop=0
+}
+$('.close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal){
+  const b=modal.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()
+}}
+function build(data){
+  document.title=data.name+' — '+data.tagline
+  $('.brand span').textContent=data.name
+  const words=data.name.split(' '),end=words.pop()
+  $('h1').textContent=words.join(' ')+' '
+  add($('h1'),'span',end)
+  $('.prompt strong').textContent=data.prompt
+  $('.prompt span').textContent=data.tagline
+  document.querySelectorAll('.buttons span').forEach((s,i)=>s.textContent=data.actions[i])
+  $('#terminal span').textContent=data.terminal
+  $('#intro button').textContent=data.skip
+  $('#menu').onclick=()=>$('nav').classList.toggle('open')
+  $('nav').onclick=()=>$('nav').classList.remove('open')
+  const nav=ids.map((id,i)=>{
+    const a=add($('nav'),'a',data.nav[i])
+    a.href='#'+id
+    if(!i)return a
+    const section=add($('main'),'section')
+    section.id=id
+    const d=data[id],title=add(section,'h2')
+    add(title,'span','// ')
+    title.append(d.title)
+    add(section,'p',d.text)
+    const grid=add(section,'div',null,'grid')
+    d.skills?.forEach(skill=>add(grid,'div',skill,'card'))
+    d.members?.forEach(([name,role,bio])=>{
+      const card=add(grid,'button',null,'card')
+      add(card,'strong',name)
+      card.append(role+' ↗')
+      card.onclick=()=>show(name,role+'\n\n'+bio)
+    })
+    if(d.stats)Object.entries(d.stats).forEach(([label,value])=>{
+      const card=add(grid,'div',null,'card')
+      add(card,'strong',value)
+      card.append(label)
+    })
+    d.results?.forEach(result=>{
+      const row=add(section,'div',null,'row')
+      result.forEach((part,j)=>add(row,j?'span':'strong',part))
+    })
+    function post(parent,p){
+      const card=add(parent,'a',null,'card')
+      card.href='#blog/'+encodeURIComponent(p.slug)
+      add(card,'strong',p.tag)
+      card.append(p.title+' ↗')
+    }
+    if(d.posts){
+      d.posts.slice(0,3).forEach(p=>post(grid,p))
+      link(section,d.all+' →','#blog/all')
+    }
+    if(id==='join')link(section,data.nav[6]+' →','#contact')
+    if(d.email)link(section,d.email,'mailto:'+d.email)
+    if(d.links)for(const [name,url] of Object.entries(d.links)){
+      if(/^https:\/\//i.test(url))link(section,name,url).rel='noreferrer'
+    }
+    return a
+  })
+  const footer=$('footer')
+  add(footer,'span','© '+new Date().getFullYear()+' '+data.name)
+  for(const [title,body] of Object.entries(data.legal))add(footer,'button',title).onclick=()=>show(title,body)
+  add(footer,'b','● '+data.status)
+  function active(){
+    let index=ids.findLastIndex(id=>$('#'+id).getBoundingClientRect().top<=innerHeight*.4)
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)index=6
+    nav.forEach((a,i)=>a.classList.toggle('active',i===index))
+  }
+  addEventListener('scroll',active,{passive:true})
+  active()
+  function route(){
+    if(location.hash.startsWith('#blog/')){
+      const p=data.blog.posts.find(p=>'#blog/'+encodeURIComponent(p.slug)===location.hash)
+      if(p){
+        show(p.title,p.body)
+        link(article,'← '+data.blog.all,'#blog/all')
+      }else{
+        show(data.blog.all)
+        const list=add(article,'div',null,'grid')
+        data.blog.posts.forEach(p=>post(list,p))
+      }
+    }else{
+      modal.close()
+      const id=location.hash.slice(1)
+      if(ids.includes(id))$('#'+id).scrollIntoView()
+    }
+  }
+  modal.onclose=()=>{
+    if(location.hash.startsWith('#blog/')){
+      history.replaceState(null,'','#blog')
+      $('#blog').scrollIntoView()
+    }
+  }
+  function reveal(){
+    document.body.classList.remove('waiting')
+    addEventListener('hashchange',route)
+    route()
+    active()
+  }
+  $('#terminal').onclick=()=>{
+    const commands=['help',...ids,'clear','exit']
+    show(data.terminal)
+    const log=add(article,'p',commands.join('  '))
+    const form=add(article,'form')
+    add(form,'strong',data.prompt)
+    const input=add(form,'input')
+    input.setAttribute('aria-label',data.terminal)
+    input.maxLength=80
+    input.autocomplete='off'
+    input.focus()
+    form.onsubmit=e=>{
+      e.preventDefault()
+      const cmd=input.value.trim().toLowerCase()
+      input.value=''
+      if(cmd==='exit')return modal.close()
+      if(cmd==='clear'){log.textContent='';return}
+      if(cmd==='home'){modal.close();location.hash='home';return}
+      let reply=commands.join('  ')
+      if(ids.includes(cmd)){
+        const d=data[cmd]
+        reply=[d.title,d.text,...(d.skills||[]),...(d.members||[]).map(m=>m.slice(0,2).join(' — ')),...(d.results||[]).map(r=>r.join(' ')),...(d.posts||[]).map(p=>p.title),d.email].filter(Boolean).join('\n')
+      }
+      log.textContent=(log.textContent+'\n'+data.prompt+' '+cmd+'\n'+reply).slice(-8000)
+      modal.scrollTop=modal.scrollHeight
+    }
+  }
+  const key='falcon.introSeen'
+  let seen=false
+  try{seen=sessionStorage.getItem(key)==='1'}catch{}
+  if(seen||!data.autoIntro||paused)return reveal()
+  const enter=$('#enter')
+  enter.append($('#eagle'))
+  enter.hidden=false
+  enter.onclick=play
+  let blinkTimer,blinkFrame
+  function blink(){
+    const start=performance.now()
+    function eyelid(now){
+      const t=Math.max(0,now-start)
+      const amount=Math.max(0,Math.min(1,t/85,(235-t)/125))
+      drawEagle(0,amount*amount*(3-2*amount))
+      if(t<235)blinkFrame=requestAnimationFrame(eyelid)
+      else blinkTimer=setTimeout(blink,2400+Math.random()*2100)
+    }
+    blinkFrame=requestAnimationFrame(eyelid)
+  }
+  blinkTimer=setTimeout(blink,1450)
+  $('main').inert=$('header').inert=$('footer').inert=true
+  sound.src=/^[\w-]+\.(wav|mp3|m4a|ogg)$/i.test(data.introSound)?data.introSound:'eagle.mp3'
+  const swarm=createSwarm($('#swarm'),$('#eagle'),$('.brand img'))
+  let frame,finishing=false
+  function finish(fade=false){
+    if(finishing)return
+    finishing=true
+    cancelAnimationFrame(frame)
+    try{sessionStorage.setItem(key,'1')}catch{}
+    sound.pause()
+    drawEagle()
+    $('.bird').append($('#eagle'))
+    reveal()
+    function complete(){
+      intro.hidden=true
+      $('main').inert=$('header').inert=$('footer').inert=false
+    }
+    if(!fade)return complete()
+    swarm(4155)
+    intro.animate([{opacity:1},{opacity:0}],{duration:680,easing:'ease-in-out'}).finished.then(complete,complete)
+  }
+  function play(){
+    clearTimeout(blinkTimer)
+    cancelAnimationFrame(blinkFrame)
+    const shift=$('#eagle').getBoundingClientRect().top-enter.getBoundingClientRect().top
+    enter.hidden=true
+    intro.hidden=false
+    const offset=shift*720/$('#swarm').getBoundingClientRect().width
+    document.fonts.load('32px Jersey')
+    sound.volume=Math.min(1,Math.max(0,data.volume))
+    sound.currentTime=0
+    const start=performance.now()
+    let silent=false
+    swarm(0,offset)
+    sound.play().catch(()=>{silent=true})
+    function animate(t){
+      const elapsed=t-start
+      const time=silent?elapsed:sound.currentTime*1000
+      if(time>=4155||(!silent&&sound.ended)||elapsed>6500)return finish(true)
+      swarm(time,offset)
+      frame=requestAnimationFrame(animate)
+    }
+    frame=requestAnimationFrame(animate)
+  }
+  $('#intro button').onclick=()=>finish()
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.hidden)finish()})
+}
+fetch('site.json',{cache:'no-cache'}).then(r=>r.json()).then(build).catch(error=>{
+  document.body.classList.remove('waiting')
+  $('.prompt span').textContent='Unable to load site.json. Check the JSON and local server.'
+  console.error(error)
+})
