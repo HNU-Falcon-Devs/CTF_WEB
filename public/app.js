@@ -24,10 +24,35 @@ modal.onclick=e=>{if(e.target===modal){
   const b=modal.getBoundingClientRect()
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()
 }}
+function showMember({name,role,bio,events=[]},avatar){
+  show(name)
+  const heading=article.querySelector('h3')
+  heading.className='member-heading'
+  heading.prepend(avatar.cloneNode(true))
+  add(heading,'span',role,'role').dataset.role=role.toLowerCase()
+  if(bio)add(article,'p',bio)
+  const table=add(article,'table',null,'scores')
+  const header=table.createTHead().insertRow()
+  add(header,'th','Events joined ('+events.length+')').scope='col'
+  add(header,'th','Points').scope='col'
+  const body=table.createTBody()
+  if(!events.length)add(body.insertRow(),'td','No events recorded yet.').colSpan=2
+  let total=0
+  for(const event of events){
+    const row=body.insertRow()
+    add(row,'th',event.name).scope='row'
+    const scored=Number.isFinite(event.points)
+    add(row,'td',scored?event.points.toLocaleString('en-US'):'—')
+    if(scored)total+=event.points
+  }
+  const summary=table.createTFoot().insertRow()
+  add(summary,'th','Total points').scope='row'
+  add(summary,'td',total.toLocaleString('en-US'))
+}
 function addMember(grid,member,disciplines){
-  const {name,role,photo,bio,skills=[],socials={}}=member
+  const {name,role,photo,skills=[],socials={}}=member
   const card=add(grid,'div',null,'member')
-  const profile=add(card,bio?'button':'div',null,'profile')
+  const profile=add(card,'button',null,'profile')
   const avatar=add(profile,'span',name.slice(0,2).toUpperCase(),'avatar')
   avatar.setAttribute('aria-hidden','true')
   if(photo){
@@ -38,10 +63,9 @@ function addMember(grid,member,disciplines){
     img.src=photo
   }
   add(profile,'strong',name)
-  if(bio){
-    profile.setAttribute('aria-label','View profile for '+name)
-    profile.onclick=()=>show(name,role+'\n\n'+bio)
-  }
+  profile.setAttribute('aria-label','View profile and scores for '+name)
+  profile.setAttribute('aria-haspopup','dialog')
+  profile.onclick=()=>showMember(member,avatar)
   const badge=add(card,'span',role,'role')
   badge.dataset.role=role.toLowerCase()
   const tags=add(card,'div',null,'specialties')
@@ -173,19 +197,6 @@ function build(data){
   enter.append($('#eagle'))
   enter.hidden=false
   enter.onclick=play
-  let blinkTimer,blinkFrame
-  function blink(){
-    const start=performance.now()
-    function eyelid(now){
-      const t=Math.max(0,now-start)
-      const amount=Math.max(0,Math.min(1,t/85,(235-t)/125))
-      drawEagle(0,amount*amount*(3-2*amount))
-      if(t<235)blinkFrame=requestAnimationFrame(eyelid)
-      else blinkTimer=setTimeout(blink,2400+Math.random()*2100)
-    }
-    blinkFrame=requestAnimationFrame(eyelid)
-  }
-  blinkTimer=setTimeout(blink,1450)
   $('main').inert=$('header').inert=$('footer').inert=true
   sound.src=/^[\w-]+\.(wav|mp3|m4a|ogg)$/i.test(data.introSound)?data.introSound:'eagle.mp3'
   const swarm=createSwarm($('#swarm'),$('#eagle'),$('.brand img'))
@@ -208,8 +219,6 @@ function build(data){
     intro.animate([{opacity:1},{opacity:0}],{duration:680,easing:'ease-in-out'}).finished.then(complete,complete)
   }
   function play(){
-    clearTimeout(blinkTimer)
-    cancelAnimationFrame(blinkFrame)
     const shift=$('#eagle').getBoundingClientRect().top-enter.getBoundingClientRect().top
     enter.hidden=true
     intro.hidden=false

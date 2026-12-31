@@ -20,6 +20,17 @@ nav a.active:after{content:'';position:absolute;inset:auto 0 -6px;height:2px;bac
 canvas{image-rendering:pixelated}
 .hero{text-align:center;padding-top:32px;width:100%}
 .bird{filter:drop-shadow(0 0 23px #ac55ff40)}
+body:not(.still) .bird #eagle{transform-origin:50% 72%;animation:falconGlide 4.4s ease-in-out infinite,falconTilt 8.8s ease-in-out infinite}
+@keyframes falconGlide{
+  0%,100%{translate:0 1%}
+  50%{translate:1.5% -5%}
+}
+@keyframes falconTilt{
+  0%,38%,100%{rotate:0deg}
+  20%{rotate:-3deg}
+  61%{rotate:2deg}
+  80%{rotate:-4deg}
+}
 #eagle{width:clamp(175px,min(32vh,32vw),310px);display:block;margin:auto}
 h1,h2,h3,p{margin:0}
 h1{font:normal clamp(76px,min(11vw,16.5vh),170px)/.88 Jersey;text-shadow:0 5px #524076,0 0 35px #954cff26}
@@ -83,6 +94,13 @@ main section#team{max-width:none;padding-inline:max(4%,calc((100% - 1300px)/2));
 .member:hover,.member:focus-within{background:#211431de;border-color:#704497}
 .profile{display:grid;justify-items:center;gap:9px;color:var(--purple);font-size:17px;max-width:100%}
 .profile:hover strong{color:#eddcff}
+.member-heading{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--purple);font-size:24px;margin-bottom:20px}
+.member-heading .avatar{width:58px;flex:none}
+.scores{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+.scores th,.scores td{padding:12px;border-bottom:1px solid #392450;font-weight:normal}
+.scores tr>:nth-child(2){text-align:right;white-space:nowrap}
+.scores thead{color:#ceaddf;background:#201332}
+.scores tfoot :is(th,td){color:var(--purple);font-size:17px;font-weight:bold;border:0;padding-block:16px}
 .avatar{position:relative;display:grid;place-items:center;overflow:hidden;width:78px;aspect-ratio:1;border:2px solid #735098;background:#28183f;color:#efe4ff;border-radius:50%;font:36px Jersey}
 .avatar img{position:absolute;width:100%;height:100%;object-fit:cover}
 .role,.specialties span{border-radius:20px;padding:3px 11px;border:1px solid #725c94;color:#ded2ff;background:#44365b70;font:bold 12px/1.4 Consolas,monospace;max-width:100%}

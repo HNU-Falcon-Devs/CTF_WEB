@@ -46,6 +46,10 @@ Copy a profile inside `team.members` in [public/site.json](public/site.json). Se
 ```json
 {
   "name": "Kestrel",
+  "events": [
+    { "name": "Skyline CTF 2026", "points": 1250 },
+    { "name": "Summit CTF 2026", "points": 850 }
+  ],
   "photo": "avatars/kestrel.svg",
   "role": "Captain",
   "skills": ["Web Exploitation", "OSINT"],
@@ -60,7 +64,8 @@ Copy a profile inside `team.members` in [public/site.json](public/site.json). Se
 
 - Place a square photo in [public/avatars](public/avatars) and set `photo` to its local path, such as `avatars/kestrel.webp`. Empty or missing images show initials. The included pixel avatars are available to reuse.
 - Use the exact names from `about.disciplines` for skill icons. The first skill receives a star. Any role label works.
-- Clicking the portrait or name opens the bio when provided. Each key in `socials` becomes a link label. Use full HTTPS URLs. Blank links stay hidden. The sample profiles link to the team organization.
+- Clicking a portrait or name opens the member's bio and scores. Add one entry per competition to that member's `events` array. Use numbers without quotes for points. The site adds them automatically, so the example above totals 2,100. Use `[]` for a new member with no events. Individual scores are independent of the team standings in `achievements`.
+- Each key in `socials` becomes a link label. Use full HTTPS URLs. Blank links stay hidden. The sample profiles link to the team organization.
 
 Check the JSON syntax before committing.
 

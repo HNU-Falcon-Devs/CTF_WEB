@@ -35,10 +35,15 @@
   "team": {
     "command": "./team.sh",
     "title": "Team Members",
-    "text": "Sample roster",
+    "text": "Sample roster and scores · Select a member to see their events and points.",
     "members": [
       {
         "name": "Kestrel",
+        "events": [
+          { "name": "Skyline CTF 2026", "points": 1250 },
+          { "name": "Summit CTF 2026", "points": 850 },
+          { "name": "Nightfall CTF 2025", "points": 600 }
+        ],
         "photo": "avatars/kestrel.svg",
         "role": "Captain",
         "skills": ["Web Exploitation", "OSINT"],
@@ -47,6 +52,10 @@
       },
       {
         "name": "Vega",
+        "events": [
+          { "name": "Skyline CTF 2026", "points": 1100 },
+          { "name": "Orbit CTF 2025", "points": 720 }
+        ],
         "photo": "avatars/vega.svg",
         "role": "Lead",
         "skills": ["Reverse Engineering", "Pwn"],
@@ -55,6 +64,10 @@
       },
       {
         "name": "Echo",
+        "events": [
+          { "name": "Summit CTF 2026", "points": 950 },
+          { "name": "Nightfall CTF 2025", "points": 480 }
+        ],
         "photo": "avatars/echo.svg",
         "role": "Team Staff",
         "skills": ["Digital Forensics", "OSINT"],
@@ -63,6 +76,10 @@
       },
       {
         "name": "Rune",
+        "events": [
+          { "name": "Skyline CTF 2026", "points": 900 },
+          { "name": "Summit CTF 2026", "points": 500 }
+        ],
         "photo": "avatars/rune.svg",
         "role": "Member",
         "skills": ["Cryptography", "Pwn"],
@@ -71,6 +88,9 @@
       },
       {
         "name": "Nova",
+        "events": [
+          { "name": "Orbit CTF 2025", "points": 650 }
+        ],
         "photo": "avatars/nova.svg",
         "role": "Member",
         "skills": ["OSINT", "Digital Forensics"],

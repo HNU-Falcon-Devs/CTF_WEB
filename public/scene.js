@@ -107,16 +107,27 @@ function render(dt){
   }
 }
 let visible=true,request
+let nextBlink=0
+function idleBlink(now){
+  if(!nextBlink)nextBlink=now+1450
+  const t=now-nextBlink
+  if(t<0)return
+  const amount=Math.max(0,Math.min(1,t/85,(235-t)/125))
+  drawEagle(0,amount*amount*(3-2*amount))
+  if(t>=235)nextBlink=now+2400+Math.random()*2100
+}
 function tick(now){
   if(paused||!visible)return
   if(now-last>=15){
     render(Math.min(now-last,100)/1000)
+    if($('#intro').hidden)idleBlink(now)
     last=now
   }
   request=requestAnimationFrame(tick)
 }
 function pause(value){
   paused=value
+  if(paused&&$('#intro').hidden)drawEagle()
   document.body.classList.toggle('still',paused)
   cancelAnimationFrame(request)
   if(!paused)request=requestAnimationFrame(tick)
