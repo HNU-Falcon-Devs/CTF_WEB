@@ -7,6 +7,7 @@
     "Join Us"
   ],
   "terminal": "Terminal",
+  "hoverEffect": "binary",
   "skip": "Skip intro",
   "autoIntro": true,
   "introSound": "eagle.mp3",
@@ -22,14 +23,17 @@
   "about": {
     "title": "About Falcon Devs",
     "text": "We're a Capture the Flag team. We take apart unfamiliar systems, solve puzzles together and publish what we learn.",
-    "disciplineTitle": "Our disciplines",
+    "disciplineTitle": "Our Categories",
     "disciplines": [
       { "icon": "lock", "name": "Cryptography", "description": "Ciphers, math & broken crypto" },
       { "icon": "web", "name": "Web Exploitation", "description": "Apps, APIs & server logic" },
       { "icon": "bug", "name": "Pwn", "description": "Memory corruption & exploits" },
       { "icon": "eye", "name": "OSINT", "description": "Open-source investigation" },
       { "icon": "search", "name": "Digital Forensics", "description": "Disks, memory & traffic" },
-      { "icon": "chip", "name": "Reverse Engineering", "description": "Binaries & obfuscation" }
+      { "icon": "chip", "name": "Reverse Engineering", "description": "Binaries & obfuscation" },
+      { "icon": "image", "name": "Steganography", "description": "Hidden messages in images & audio" },
+      { "icon": "phone", "name": "Mobile Security", "description": "Android & iOS app challenges" },
+      { "icon": "board", "name": "Hardware", "description": "Circuits, signals & embedded devices" }
     ]
   },
   "team": {

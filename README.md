@@ -30,8 +30,9 @@ Edit [public/site.json](public/site.json), save it, and refresh the preview. Eve
 | To update | Edit | Format |
 | --- | --- | --- |
 | Team identity | `name`, `tagline`, `prompt` | Plain text |
+| Mouse hover | `hoverEffect` | Use `binary` for 0s and 1s, `hex` for hexadecimal, or `off` to disable. Reduced motion skips this effect. |
 | Navigation | `nav` | Keep all six labels in their current order |
-| Disciplines | `about.disciplineTitle`, `about.disciplines` | Each entry has a name, description, and icon. Choose `lock`, `web`, `bug`, `eye`, `search`, or `chip` |
+| Categories | `about.disciplineTitle`, `about.disciplines` | Each entry has a name, description, and icon. Choose `lock`, `web`, `bug`, `eye`, `search`, `chip`, `image`, `phone`, or `board` |
 | Recruitment | `join.skills` | List of short labels |
 | Team profiles | `team.members` | One profile object per member, in display order |
 | Competition history | `achievements.results` | One `["Place", "Event", "Year"]` per result |

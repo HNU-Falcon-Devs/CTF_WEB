@@ -85,7 +85,81 @@ function addMember(grid,member,disciplines){
     a.setAttribute('aria-label',name+' · '+label)
   }
 }
+// Draw temporary characters over the real text so links, selection and wrapping stay intact.
+function enableScramble(mode){
+  if(mode==='off'||!CSS.highlights||!window.Highlight)return
+  const alphabet=mode==='hex'?'0123456789ABCDEF':'01'
+  const measure=document.createElement('canvas').getContext('2d')
+  const targets='a,button,h1,h2,h3,h4,p,.prompt,.card,.role,.specialties>span,.row>*,.discipline div>span,footer>*,th,td'
+  const layer=document.createElement('div')
+  layer.className='cipher'
+  layer.setAttribute('aria-hidden','true')
+  let timer,current
+  function clear(){
+    if(!current)return
+    current.classList.remove('scrambling')
+    current.removeEventListener('pointerleave',clear)
+    current=null
+    clearTimeout(timer)
+    CSS.highlights.delete('scramble')
+    layer.remove()
+    layer.replaceChildren()
+  }
+  document.addEventListener('pointerover',event=>{
+    if(event.pointerType!=='mouse'||event.buttons||motion.matches)return
+    const target=event.target.closest(targets)
+    if(!target||target===current||target.closest('#intro,#enter')||target.querySelector('canvas'))return
+    clear()
+    if(target.innerText.length>250)return
+    const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT)
+    const chars=[]
+    for(let node=walker.nextNode();node;node=walker.nextNode()){
+      if(node.parentElement.closest('.avatar,svg'))continue
+      const style=getComputedStyle(node.parentElement)
+      const font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily
+      measure.font=font
+      const widest=Math.max(...Array.from(alphabet,ch=>measure.measureText(ch).width))
+      for(const match of node.data.matchAll(/[a-z0-9]/gi)){
+        const range=new Range()
+        range.setStart(node,match.index)
+        range.setEnd(node,match.index+1)
+        const rect=range.getBoundingClientRect()
+        if(!rect.width||rect.bottom<0||rect.top>innerHeight)continue
+        const glyph=add(layer,'span')
+        glyph.style.transform='scaleX('+Math.min(1,rect.width/widest)+')'
+        Object.assign(glyph.style,{font,left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',lineHeight:rect.height+'px',color:style.color})
+        chars.push({glyph,range})
+      }
+    }
+    if(!chars.length)return
+    current=target
+    target.classList.add('scrambling')
+    target.addEventListener('pointerleave',clear)
+    const hidden=new Highlight(...chars.map(c=>c.range))
+    CSS.highlights.set('scramble',hidden)
+    const host=target.closest('dialog')||document.body
+    host.append(layer)
+    let frame=0,shown=0
+    function step(){
+      if(frame>=10||motion.matches)return clear()
+      const count=Math.floor(chars.length*Math.max(0,frame-2)/8)
+      while(shown<count){
+        const {glyph,range}=chars[shown++]
+        hidden.delete(range)
+        glyph.remove()
+      }
+      for(let i=shown;i<chars.length;i++){
+        chars[i].glyph.textContent=alphabet[Math.floor(Math.random()*alphabet.length)]
+      }
+      frame++
+      timer=setTimeout(step,48)
+    }
+    step()
+  })
+  for(const type of ['scroll','resize','pointerdown','keydown','blur'])window.addEventListener(type,clear,true)
+}
 function build(data){
+  enableScramble(data.hoverEffect)
   document.title=data.name+' — '+data.tagline
   $('.brand span').textContent=data.name
   const words=data.name.split(' '),end=words.pop()
