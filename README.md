@@ -31,7 +31,8 @@ Edit [public/site.json](public/site.json), save it, and refresh the preview. Eve
 | --- | --- | --- |
 | Team identity | `name`, `tagline`, `prompt` | Plain text |
 | Navigation | `nav` | Keep all seven labels in their current order |
-| Disciplines and recruitment | `about.skills`, `join.skills` | Lists of short labels |
+| Disciplines | `about.disciplineTitle`, `about.disciplines` | Each entry has a name, description, and icon. Choose `lock`, `web`, `bug`, `eye`, `search`, or `chip` |
+| Recruitment | `join.skills` | List of short labels |
 | Team profiles | `team.members` | One `["Handle", "Role", "Bio"]` per member |
 | Competition history | `achievements.results` | One `["Place", "Event", "Year"]` per result |
 | Hall of Fame totals | `achievements.stats` | Update totals separately when results change |
@@ -63,7 +64,7 @@ python -m json.tool public/site.json
 ## Intro and accessibility
 
 - **Replay** — Finishing or skipping the intro sets `falcon.introSeen` in session storage. Refreshing the same tab goes straight to the site. Open the URL in a fresh tab session to test the intro again.
-- **Motion** — Visitors who prefer reduced motion bypass the intro. The homepage pause control stops the binary rain. Set `autoIntro` to `false` to bypass the intro for everyone.
+- **Motion** — Visitors who prefer reduced motion bypass the intro. The binary rain also stays still when reduced motion is enabled. Set `autoIntro` to `false` to bypass the intro for everyone.
 - **Audio** — Set `volume` between `0` and `1`. To change the call, place an MP3, WAV, M4A, or OGG file in `public/` and set `introSound` to its filename. Use letters, numbers, hyphens, or underscores in the base name. The animation timing matches the included 4.16-second clip.
 
 ## Terminal

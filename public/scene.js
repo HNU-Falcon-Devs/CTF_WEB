@@ -117,8 +117,6 @@ function tick(now){
 }
 function pause(value){
   paused=value
-  $('#pause').textContent=paused?'▷':'Ⅱ'
-  $('#pause').setAttribute('aria-label',paused?'Resume motion':'Pause motion')
   document.body.classList.toggle('still',paused)
   cancelAnimationFrame(request)
   if(!paused)request=requestAnimationFrame(tick)
@@ -128,8 +126,8 @@ new IntersectionObserver(([entry])=>{
   cancelAnimationFrame(request)
   if(visible&&!paused)request=requestAnimationFrame(tick)
 }).observe(sky)
-$('#pause').onclick=()=>pause(!paused)
 paint()
 pause(paused)
+motion.addEventListener('change',event=>pause(event.matches))
 let timer
 addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(paint,120)})

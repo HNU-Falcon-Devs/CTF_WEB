@@ -47,7 +47,17 @@ function build(data){
     add(title,'span','// ')
     title.append(d.title)
     add(section,'p',d.text)
-    const grid=add(section,'div',null,'grid')
+    if(d.disciplines)add(section,'h3',d.disciplineTitle,'discipline-title')
+    const grid=add(section,'div',null,d.disciplines?'disciplines':'grid')
+    d.disciplines?.forEach(({icon,name,description})=>{
+      const item=add(grid,'div',null,'discipline')
+      const badge=add(item,'span',null,'pixel-icon')
+      badge.setAttribute('aria-hidden','true')
+      badge.dataset.icon=icon
+      const copy=add(item,'div')
+      add(copy,'h4',name)
+      add(copy,'span',description)
+    })
     d.skills?.forEach(skill=>add(grid,'div',skill,'card'))
     d.members?.forEach(([name,role,bio])=>{
       const card=add(grid,'button',null,'card')
@@ -142,7 +152,8 @@ function build(data){
       let reply=commands.join('  ')
       if(ids.includes(cmd)){
         const d=data[cmd]
-        reply=[d.title,d.text,...(d.skills||[]),...(d.members||[]).map(m=>m.slice(0,2).join(' — ')),...(d.results||[]).map(r=>r.join(' ')),...(d.posts||[]).map(p=>p.title),d.email].filter(Boolean).join('\n')
+        const topics=(d.disciplines||[]).map(item=>item.name+' — '+item.description)
+        reply=[d.title,d.text,...topics,...(d.skills||[]),...(d.members||[]).map(m=>m.slice(0,2).join(' — ')),...(d.results||[]).map(r=>r.join(' ')),...(d.posts||[]).map(p=>p.title),d.email].filter(Boolean).join('\n')
       }
       log.textContent=(log.textContent+'\n'+data.prompt+' '+cmd+'\n'+reply).slice(-8000)
       modal.scrollTop=modal.scrollHeight

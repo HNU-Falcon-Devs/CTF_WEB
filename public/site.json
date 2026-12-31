@@ -23,13 +23,14 @@
   "about": {
     "title": "About Falcon Devs",
     "text": "We're a Capture the Flag team. We take apart unfamiliar systems, solve puzzles together and publish what we learn.",
-    "skills": [
-      "Web",
-      "Cryptography",
-      "Forensics",
-      "Reverse Engineering",
-      "Pwn",
-      "OSINT"
+    "disciplineTitle": "Our disciplines",
+    "disciplines": [
+      { "icon": "lock", "name": "Cryptography", "description": "Ciphers, math & broken crypto" },
+      { "icon": "web", "name": "Web Exploitation", "description": "Apps, APIs & server logic" },
+      { "icon": "bug", "name": "Pwn", "description": "Memory corruption & exploits" },
+      { "icon": "eye", "name": "OSINT", "description": "Open-source investigation" },
+      { "icon": "search", "name": "Digital Forensics", "description": "Disks, memory & traffic" },
+      { "icon": "chip", "name": "Reverse Engineering", "description": "Binaries & obfuscation" }
     ]
   },
   "team": {
