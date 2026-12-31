@@ -64,7 +64,7 @@ Copy a profile inside `team.members` in [public/site.json](public/site.json). Se
 
 - Place a square photo in [public/avatars](public/avatars) and set `photo` to its local path, such as `avatars/kestrel.webp`. Empty or missing images show initials. The included pixel avatars are available to reuse.
 - Use the exact names from `about.disciplines` for skill icons. The first skill receives a star. Any role label works.
-- Clicking a portrait or name opens the member's bio and scores. Add one entry per competition to that member's `events` array. Use numbers without quotes for points. The site adds them automatically, so the example above totals 2,100. Use `[]` for a new member with no events. Individual scores are independent of the team standings in `achievements`.
+- Tap anywhere on a member card to open the bio and scores. Social links open separately. Add one entry per competition to that member's `events` array. Use numbers without quotes for points. The site adds them automatically, so the example above totals 2,100. Use `[]` for a new member with no events. Individual scores are independent of the team standings in `achievements`.
 - Each key in `socials` becomes a link label. Use full HTTPS URLs. Blank links stay hidden. The sample profiles link to the team organization.
 
 Check the JSON syntax before committing.

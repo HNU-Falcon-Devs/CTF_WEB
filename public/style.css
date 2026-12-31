@@ -1,7 +1,11 @@
 @font-face{font-family:Jersey;src:url(jersey.ttf)}
 :root{--purple:#c08aff;--edge:#502780;--ink:#080510;color-scheme:dark;scroll-behavior:smooth;--bar:60px;scroll-padding-top:var(--bar)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:#fcfaff;font:15px/1.6 Consolas,monospace}
+body{margin:0;isolation:isolate;background:var(--ink);color:#fcfaff;font:15px/1.6 Consolas,monospace}
+/* Let the rock layer travel with About, then stick through the footer. */
+main{display:contents}
+.rocks{position:sticky;top:var(--bar);height:calc(100dvh - var(--bar));margin-bottom:calc(var(--bar) - 100dvh);z-index:-1;pointer-events:none;background:url(rocks.svg) repeat}
+.waiting .rocks{display:none}
 button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;transition:color .2s,background .2s,box-shadow .2s}
 button{background:none;border:0;padding:0}
 a:hover,button:hover,nav a.active,strong,h1 span,h2 span,footer b{color:var(--purple)}
@@ -67,7 +71,7 @@ h2{font:normal clamp(48px,6vw,80px)/1 Jersey}
 h3{font-size:20px}
 p{white-space:pre-line;margin:18px 0 28px;color:#cdc1dd;max-width:75ch}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:14px;margin:24px 0}
-main section#about{max-width:none;padding-inline:max(5%,calc((100% - 1300px)/2));background:linear-gradient(var(--ink),transparent 70%),url(rocks.svg)}
+main section#about{max-width:none;padding-inline:max(5%,calc((100% - 1300px)/2))}
 .discipline-title{margin:40px 0 23px;border-top:1px solid #553872;padding-top:38px;color:var(--purple);font:normal 16px/1.5 Consolas,monospace}
 .disciplines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 3vw}
 .discipline{display:flex;align-items:center;gap:13px;color:#c0b5d0;font:14px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
@@ -83,16 +87,19 @@ main section#about{max-width:none;padding-inline:max(5%,calc((100% - 1300px)/2))
 @media(max-width:650px){.disciplines{grid-template-columns:1fr;gap:22px}}
 .card,dialog{background:#140d22;border:1px solid var(--edge);border-radius:6px;padding:22px;text-align:left}
 .card strong{display:block;font:32px Jersey}
-main section#team{max-width:none;padding-inline:max(4%,calc((100% - 1300px)/2));background:url(rocks.svg);text-align:center}
+main section#team{max-width:none;padding-inline:max(4%,calc((100% - 1300px)/2));text-align:center}
 #team h2{color:var(--purple);font:bold clamp(32px,4vw,44px)/1.2 Consolas,monospace;text-shadow:0 0 22px #b269ff59}
 #team h2 small{display:block;width:fit-content;margin:0 auto 20px;border:1px solid #613e89;border-radius:20px;padding:6px 16px;background:#28163d99;font:14px Consolas,monospace}
 #team h2 small:before{content:'>_ ';color:#dcbaff}
 #team p{margin:7px auto 52px}
 #team p:after{content:'';display:block;width:72px;height:2px;margin:18px auto;background:#643e98}
 #team .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:20px 16px}
-.member{display:flex;align-items:center;flex-direction:column;gap:10px;min-width:0;overflow-wrap:anywhere;background:#191224ba;border:1px solid #a36eec24;border-radius:6px;padding:21px 12px 13px;transition:border-color .2s,background .2s}
+.member{position:relative;isolation:isolate;display:flex;align-items:center;flex-direction:column;gap:10px;min-width:0;overflow-wrap:anywhere;background:#191224ba;border:1px solid #a36eec24;border-radius:6px;padding:21px 12px 13px;transition:border-color .2s,background .2s}
 .member:hover,.member:focus-within{background:#211431de;border-color:#704497}
 .profile{display:grid;justify-items:center;gap:9px;color:var(--purple);font-size:17px;max-width:100%}
+.profile::after{content:'';position:absolute;inset:-1px;z-index:1;border-radius:6px}
+.profile:focus-visible{outline:none}
+.profile:focus-visible::after{outline:2px solid var(--purple);outline-offset:3px}
 .profile:hover strong{color:#eddcff}
 .member-heading{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--purple);font-size:24px;margin-bottom:20px}
 .member-heading .avatar{width:58px;flex:none}
@@ -113,7 +120,7 @@ main section#team{max-width:none;padding-inline:max(4%,calc((100% - 1300px)/2));
 .specialties .pixel-icon{width:14px;height:14px;border:0;background:none;position:relative}
 .specialties .pixel-icon:before{position:absolute;transform:scale(.4375)}
 .socials{margin-top:auto;gap:3px 14px}
-.socials a{font-size:13px;padding:5px 0;color:#ceb8e6}
+.socials a{position:relative;z-index:2;font-size:13px;padding:5px 0;color:#ceb8e6}
 .socials a:hover{color:white;text-decoration:underline}
 @media(max-width:520px){#team .grid{max-width:350px;margin-inline:auto}#team p{margin-bottom:32px}}
 .row,footer{display:flex;gap:20px;flex-wrap:wrap}
