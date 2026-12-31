@@ -1,6 +1,7 @@
 // Each unit starts at an eagle pixel and docks at a sampled logo pixel.
 function createSwarm(canvas,eagle,logo){
   const c=canvas.getContext('2d')
+  const logoGrid=62,logoSize=logoGrid*6
   const clamp=x=>Math.max(0,Math.min(1,x))
   const smooth=x=>{x=clamp(x);return x*x*(3-2*x)}
   let units,previous=-1
@@ -23,7 +24,7 @@ function createSwarm(canvas,eagle,logo){
 
   function assemble(){
     drawEagle()
-    const from=sample(eagle,80,64,6),to=sample(logo,42,43,6)
+    const from=sample(eagle,80,64,6),to=sample(logo,logoGrid,logoGrid,6)
     const count=Math.max(from.length,to.length)
     return Array.from({length:count},(_,i)=>{
       const a=from[Math.floor(i*from.length/count)]
@@ -80,7 +81,7 @@ function createSwarm(canvas,eagle,logo){
         c.imageSmoothingEnabled=true
         c.shadowColor='#8c48ff'
         c.shadowBlur=24+22*Math.sin(Math.PI*lock)
-        c.drawImage(logo,-126,-129,252,258)
+        c.drawImage(logo,-logoSize/2,-logoSize/2,logoSize,logoSize)
       }
     }
     c.restore()

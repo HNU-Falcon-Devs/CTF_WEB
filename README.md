@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/logo.svg" alt="" width="76">
+  <img src="public/logo.png" alt="Society of Young Computer Professionals, Holy Name University" width="112">
   <h1>Falcon Devs</h1>
   <p>CTF team website with a pixel-art eagle, competition results, and team profiles.</p>
   <a href="public/site.json">Edit site content</a> ·

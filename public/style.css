@@ -16,7 +16,7 @@ a:hover,button:hover,nav a.active,strong,h1 span,h2 span,footer b{color:var(--pu
 header,nav,.brand,.buttons,.buttons a,#terminal,footer{display:flex;align-items:center}
 header{position:fixed;inset:0 0 auto;z-index:3;height:var(--bar);background:#080510f5;padding:0 5%;justify-content:space-between}
 .brand{font:27px Jersey;gap:9px;white-space:nowrap}
-.brand img{width:28px}
+.brand img{width:44px;aspect-ratio:1}
 nav{gap:clamp(14px,2vw,34px);font-size:13px;color:#d1c7e0}
 nav a{position:relative}
 nav a.active:after{content:'';position:absolute;inset:auto 0 -6px;height:2px;background:var(--purple)}
@@ -159,7 +159,7 @@ nav{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--i
 nav.open{display:flex}
 }
 @media(max-width:650px){
-.brand{font-size:24px}.brand img{width:24px}
+.brand{font-size:24px}.brand img{width:38px}
 #terminal span{display:none}
 #terminal{padding:5px 10px}
 h1{font-size:16.5vw}
