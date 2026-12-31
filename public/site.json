@@ -39,10 +39,10 @@
   "team": {
     "command": "./team.sh",
     "title": "Team Members",
-    "text": "Sample roster and scores · Select a member to see their events and points.",
+    "text": "You can view our members and scores in every event.",
     "members": [
       {
-        "name": "Kestrel",
+        "name": "Jailoy",
         "events": [
           { "name": "Skyline CTF 2026", "points": 1250 },
           { "name": "Summit CTF 2026", "points": 850 },
@@ -55,7 +55,7 @@
         "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
       },
       {
-        "name": "Vega",
+        "name": "Ekzd",
         "events": [
           { "name": "Skyline CTF 2026", "points": 1100 },
           { "name": "Orbit CTF 2025", "points": 720 }
