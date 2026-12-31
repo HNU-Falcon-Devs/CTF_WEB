@@ -40,59 +40,111 @@
     "title": "Team Members",
     "text": "You can view our members and scores in every event.",
     "members": [
+
       {
         "name": "Jailoy",
         "events": [
-          { "name": "Skyline CTF 2026", "points": 1250 },
-          { "name": "Summit CTF 2026", "points": 850 },
-          { "name": "Nightfall CTF 2025", "points": 600 }
+          { "name": "Hack4Gov5", "points": 210 },
+          { "name": "Raijin CTF 2026", "points": 3100 },
+          { "name": "Owasp Cebu 2025", "points": 500 },
+          { "name": "TUCTF 2026", "points": 100 },
+          { "name": "Asean StartQuest CTF Japan 2026", "points": 4500 }
         ],
         "photo": "avatars/kestrel.svg",
-        "role": "Captain",
+        "role": "Member",
         "skills": ["Web Exploitation", "OSINT"],
         "bio": "I build web challenges and coordinate our competition weekends.",
-        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
+        "socials": { "Team GitHub": "https://github.com/Jaiiloy" }
       },
+
       {
         "name": "Ekzd",
         "events": [
-          { "name": "Skyline CTF 2026", "points": 1100 },
-          { "name": "Orbit CTF 2025", "points": 720 }
+          { "name": "Hack4Gov5 2026", "points": 0 }
         ],
         "photo": "avatars/vega.svg",
-        "role": "Lead",
+        "role": "Member",
         "skills": ["Reverse Engineering", "Pwn"],
         "bio": "I work on binary puzzles and write up our solutions.",
         "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
       },
+
       {
-        "name": "Echo",
+        "name": "sudo",
         "events": [
-          { "name": "Summit CTF 2026", "points": 950 },
-          { "name": "Nightfall CTF 2025", "points": 480 }
+          { "name": "Hack4Gov5 2026", "points": 200 }
         ],
-        "photo": "avatars/echo.svg",
-        "role": "Team Staff",
-        "skills": ["Digital Forensics", "OSINT"],
-        "bio": "I piece together timelines from logs and file metadata.",
-        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
-      },
-      {
-        "name": "Rune",
-        "events": [
-          { "name": "Skyline CTF 2026", "points": 900 },
-          { "name": "Summit CTF 2026", "points": 500 }
-        ],
-        "photo": "avatars/rune.svg",
+        "photo": "avatars/nova.svg",
         "role": "Member",
-        "skills": ["Cryptography", "Pwn"],
-        "bio": "I enjoy math puzzles and comparing solutions after a CTF.",
+        "skills": ["OSINT", "Digital Forensics"],
+        "bio": "I look for location clues in challenge photos and maps.",
         "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
       },
+
       {
-        "name": "Nova",
+        "name": "alexs",
         "events": [
-          { "name": "Orbit CTF 2025", "points": 650 }
+          { "name": "Hack4Gov5 2026", "points": 0 }
+        ],
+        "photo": "avatars/nova.svg",
+        "role": "Member",
+        "skills": ["OSINT", "Digital Forensics"],
+        "bio": "I look for location clues in challenge photos and maps.",
+        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
+      },
+
+      {
+        "name": "dexL",
+        "events": [
+          { "name": "Raijin CTF 2026", "points": 2500 }
+        ],
+        "photo": "avatars/nova.svg",
+        "role": "Member",
+        "skills": ["OSINT", "Digital Forensics"],
+        "bio": "I look for location clues in challenge photos and maps.",
+        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
+      },
+
+      {
+        "name": "Crispy",
+        "events": [
+
+        ],
+        "photo": "avatars/nova.svg",
+        "role": "Member",
+        "skills": ["OSINT", "Digital Forensics"],
+        "bio": "I look for location clues in challenge photos and maps.",
+        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
+      },
+
+      {
+        "name": "Emzi",
+        "events": [
+          
+        ],
+        "photo": "avatars/nova.svg",
+        "role": "Member",
+        "skills": ["OSINT", "Digital Forensics"],
+        "bio": "I look for location clues in challenge photos and maps.",
+        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
+      },
+
+      {
+        "name": "community",
+        "events": [
+          { "name": "Raijin CTF 2026", "points": 2900 }
+        ],
+        "photo": "avatars/nova.svg",
+        "role": "Member",
+        "skills": ["OSINT", "Digital Forensics"],
+        "bio": "I look for location clues in challenge photos and maps.",
+        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
+      },
+
+      {
+        "name": "Chess_player",
+        "events": [
+          { "name": "Raijin CTF 2026", "points": 100 }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
@@ -100,6 +152,8 @@
         "bio": "I look for location clues in challenge photos and maps.",
         "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
       }
+
+
     ]
   },
   "achievements": {
