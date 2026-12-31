@@ -44,11 +44,11 @@
       {
         "name": "Jailoy",
         "events": [
-          { "name": "Hack4Gov5", "points": 210 },
+          { "name": "Hack4Gov5 2026", "points": 210 },
           { "name": "Raijin CTF 2026", "points": 3300 },
           { "name": "Owasp Cebu 2025", "points": 500 },
           { "name": "TUCTF 2026", "points": 100 },
-          { "name": "Hack.LU", "points": 4300 },
+          { "name": "Hack.LU 2024", "points": 4300 },
           { "name": "Asean StartQuest CTF Japan 2026", "points": 4500 }
         ],
         "photo": "avatars/kestrel.svg",
@@ -61,7 +61,7 @@
       {
         "name": "Ekzd",
         "events": [
-          { "name": "Hack4Gov5" }
+          { "name": "Hack4Gov5 2026" }
         ],
         "photo": "avatars/vega.svg",
         "role": "Member",
@@ -73,7 +73,7 @@
       {
         "name": "sudo",
         "events": [
-          { "name": "Hack4Gov5", "points": 200 }
+          { "name": "Hack4Gov5 2026", "points": 200 }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
@@ -85,7 +85,7 @@
       {
         "name": "alexs",
         "events": [
-          { "name": "Hack4Gov5" }
+          { "name": "Hack4Gov5 2026" }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
