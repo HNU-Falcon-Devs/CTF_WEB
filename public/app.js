@@ -24,6 +24,43 @@ modal.onclick=e=>{if(e.target===modal){
   const b=modal.getBoundingClientRect()
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()
 }}
+function addMember(grid,member,disciplines){
+  const {name,role,photo,bio,skills=[],socials={}}=member
+  const card=add(grid,'div',null,'member')
+  const profile=add(card,bio?'button':'div',null,'profile')
+  const avatar=add(profile,'span',name.slice(0,2).toUpperCase(),'avatar')
+  avatar.setAttribute('aria-hidden','true')
+  if(photo){
+    const img=add(avatar,'img')
+    img.alt=''
+    img.loading='lazy'
+    img.onerror=()=>img.remove()
+    img.src=photo
+  }
+  add(profile,'strong',name)
+  if(bio){
+    profile.setAttribute('aria-label','View profile for '+name)
+    profile.onclick=()=>show(name,role+'\n\n'+bio)
+  }
+  const badge=add(card,'span',role,'role')
+  badge.dataset.role=role.toLowerCase()
+  const tags=add(card,'div',null,'specialties')
+  skills.forEach((skill,index)=>{
+    const tag=add(tags,'span')
+    const discipline=disciplines.find(d=>d.name===skill)
+    if(discipline)add(tag,'i',null,'pixel-icon').dataset.icon=discipline.icon
+    tag.append((index===0?'★ ':'')+skill)
+  })
+  const links=add(card,'div',null,'socials')
+  for(const [label,url] of Object.entries(socials)){
+    if(!/^https:\/\//i.test(url)||!URL.canParse(url))continue
+    const a=add(links,'a',label+' ↗')
+    a.href=url
+    a.target='_blank'
+    a.rel='noopener noreferrer'
+    a.setAttribute('aria-label',name+' · '+label)
+  }
+}
 function build(data){
   document.title=data.name+' — '+data.tagline
   $('.brand span').textContent=data.name
@@ -44,7 +81,8 @@ function build(data){
     const section=add($('main'),'section')
     section.id=id
     const d=data[id],title=add(section,'h2')
-    add(title,'span','// ')
+    if(id==='team')add(title,'small',d.command)
+    else add(title,'span','// ')
     title.append(d.title)
     add(section,'p',d.text)
     if(d.disciplines)add(section,'h3',d.disciplineTitle,'discipline-title')
@@ -59,12 +97,7 @@ function build(data){
       add(copy,'span',description)
     })
     d.skills?.forEach(skill=>add(grid,'div',skill,'card'))
-    d.members?.forEach(([name,role,bio])=>{
-      const card=add(grid,'button',null,'card')
-      add(card,'strong',name)
-      card.append(role+' ↗')
-      card.onclick=()=>show(name,role+'\n\n'+bio)
-    })
+    d.members?.forEach(member=>addMember(grid,member,data.about.disciplines))
     if(d.stats)Object.entries(d.stats).forEach(([label,value])=>{
       const card=add(grid,'div',null,'card')
       add(card,'strong',value)
@@ -125,7 +158,8 @@ function build(data){
       if(ids.includes(cmd)){
         const d=data[cmd]
         const topics=(d.disciplines||[]).map(item=>item.name+' — '+item.description)
-        reply=[d.title,d.text,...topics,...(d.skills||[]),...(d.members||[]).map(m=>m.slice(0,2).join(' — ')),...(d.results||[]).map(r=>r.join(' ')),d.email].filter(Boolean).join('\n')
+        const roster=(d.members||[]).map(m=>[m.name,m.role,...(m.skills||[])].join(' — '))
+        reply=[d.title,d.text,...topics,...(d.skills||[]),...roster,...(d.results||[]).map(r=>r.join(' ')),d.email].filter(Boolean).join('\n')
       }
       log.textContent=(log.textContent+'\n'+data.prompt+' '+cmd+'\n'+reply).slice(-8000)
       modal.scrollTop=modal.scrollHeight

@@ -33,11 +33,34 @@ Edit [public/site.json](public/site.json), save it, and refresh the preview. Eve
 | Navigation | `nav` | Keep all six labels in their current order |
 | Disciplines | `about.disciplineTitle`, `about.disciplines` | Each entry has a name, description, and icon. Choose `lock`, `web`, `bug`, `eye`, `search`, or `chip` |
 | Recruitment | `join.skills` | List of short labels |
-| Team profiles | `team.members` | One `["Handle", "Role", "Bio"]` per member |
+| Team profiles | `team.members` | One profile object per member, in display order |
 | Competition history | `achievements.results` | One `["Place", "Event", "Year"]` per result |
 | Hall of Fame totals | `achievements.stats` | Update totals separately when results change |
 | Contact details | `contact.email`, `contact.links` | Use full HTTPS links. Leave unused links blank |
 | Footer | `legal`, `status` | Policy text and team status |
+
+### Add a team member
+
+Copy a profile inside `team.members` in [public/site.json](public/site.json). Separate profiles with commas. Change `team.text` when the sample roster has been replaced.
+
+```json
+{
+  "name": "Kestrel",
+  "photo": "avatars/kestrel.svg",
+  "role": "Captain",
+  "skills": ["Web Exploitation", "OSINT"],
+  "bio": "I build web challenges and coordinate our competition weekends.",
+  "socials": {
+    "GitHub": "https://github.com/YOUR_HANDLE",
+    "LinkedIn": "https://www.linkedin.com/in/YOUR_HANDLE/",
+    "Website": ""
+  }
+}
+```
+
+- Place a square photo in [public/avatars](public/avatars) and set `photo` to its local path, such as `avatars/kestrel.webp`. Empty or missing images show initials. The included pixel avatars are available to reuse.
+- Use the exact names from `about.disciplines` for skill icons. The first skill receives a star. Any role label works.
+- Clicking the portrait or name opens the bio when provided. Each key in `socials` becomes a link label. Use full HTTPS URLs. Blank links stay hidden. The sample profiles link to the team organization.
 
 Check the JSON syntax before committing.
 

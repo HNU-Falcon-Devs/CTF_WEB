@@ -1,7 +1,7 @@
 {
   "name": "Falcon Devs",
   "prompt": "root@falcon:~$",
-  "tagline": "International CTF Team — Ready for battle",
+  "tagline": "Regional - National - International CTF Team",
   "actions": [
     "Our Achievements",
     "Join Us"
@@ -33,24 +33,50 @@
     ]
   },
   "team": {
+    "command": "./team.sh",
     "title": "Team Members",
     "text": "Sample roster",
     "members": [
-      [
-        "Kestrel",
-        "Captain · Web",
-        "I build web challenges and coordinate our competition weekends."
-      ],
-      [
-        "Vega",
-        "Reverse Engineering",
-        "I work on binary puzzles and write up our solutions."
-      ],
-      [
-        "Echo",
-        "Forensics",
-        "I piece together timelines from logs and file metadata."
-      ]
+      {
+        "name": "Kestrel",
+        "photo": "avatars/kestrel.svg",
+        "role": "Captain",
+        "skills": ["Web Exploitation", "OSINT"],
+        "bio": "I build web challenges and coordinate our competition weekends.",
+        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
+      },
+      {
+        "name": "Vega",
+        "photo": "avatars/vega.svg",
+        "role": "Lead",
+        "skills": ["Reverse Engineering", "Pwn"],
+        "bio": "I work on binary puzzles and write up our solutions.",
+        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
+      },
+      {
+        "name": "Echo",
+        "photo": "avatars/echo.svg",
+        "role": "Team Staff",
+        "skills": ["Digital Forensics", "OSINT"],
+        "bio": "I piece together timelines from logs and file metadata.",
+        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
+      },
+      {
+        "name": "Rune",
+        "photo": "avatars/rune.svg",
+        "role": "Member",
+        "skills": ["Cryptography", "Pwn"],
+        "bio": "I enjoy math puzzles and comparing solutions after a CTF.",
+        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
+      },
+      {
+        "name": "Nova",
+        "photo": "avatars/nova.svg",
+        "role": "Member",
+        "skills": ["OSINT", "Digital Forensics"],
+        "bio": "I look for location clues in challenge photos and maps.",
+        "socials": { "Team GitHub": "https://github.com/HNU-Falcon-Devs" }
+      }
     ]
   },
   "achievements": {
