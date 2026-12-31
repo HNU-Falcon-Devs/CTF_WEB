@@ -133,7 +133,7 @@
       {
         "name": "community",
         "events": [
-          { "name": "Raijin CTF 2026", "points": 2900 }
+          { "name": "Raijin CTF 2026", "points": 2400 }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
