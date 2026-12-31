@@ -36,7 +36,7 @@ Edit [public/site.json](public/site.json), save it, and refresh the preview. Eve
 | Recruitment | `join.skills`, `join.benefits`, `join.applyUrl` | Use [title, description] pairs for requirements and strings for benefits. Leave the application URL blank to use Contact, or supply an HTTPS form link. |
 | Team profiles | `team.members` | One profile object per member, in display order |
 | Competition history | `achievements.results` | One object per event. See the example below |
-| Hall of Fame | `achievements.statLabels`, `achievements.groupLabels`, `achievements.currency` | Keep the labels in their current order. Counts and prize totals come from the results |
+| Event table | `achievements.columns` | Rank, event name, year and points labels |
 | Contact details | `contact.email`, `contact.links` | Use full HTTPS links. Leave unused links blank |
 | Footer | `footer`, `legal`, `status` | Policy text and team status |
 
@@ -45,10 +45,10 @@ Edit [public/site.json](public/site.json), save it, and refresh the preview. Eve
 Add a result to `achievements.results` in [public/site.json](public/site.json).
 
 ```json
-{ "place": 1, "name": "Skyline CTF", "year": 2026, "organizer": "", "prize": 0, "url": "" }
+{ "place": 1, "name": "Skyline CTF", "year": 2026, "points": null, "url": "" }
 ```
 
-Use numbers for place and prize. Use the same currency for every event. The first three places get medal cards and other ranks appear under Notable Placements. Leave the organizer and URL blank to hide them. An HTTPS URL makes the card clickable.
+Set `place` to the team rank. Leave `points` as `null` to sum member scores matching the event name and year (for example `Skyline CTF 2026`). Missing scores display a dash. Enter a number, including zero, to use the official team score instead. An optional HTTPS URL links the event name.
 
 ### Add a team member
 
@@ -75,7 +75,7 @@ Copy a profile inside `team.members` in [public/site.json](public/site.json). Se
 
 - Place a square photo in [public/avatars](public/avatars) and set `photo` to its local path, such as `avatars/kestrel.webp`. Empty or missing images show initials. The included pixel avatars are available to reuse.
 - Use the exact names from `about.disciplines` for skill icons. The first skill receives a star. Any role label works.
-- Tap anywhere on a member card to open the bio and scores. Social links open separately. Add one entry per competition to that member's `events` array. Use numbers without quotes for points. The site adds them automatically, so the example above totals 2,100. Use `[]` for a new member with no events. Individual scores are independent of the team standings in `achievements`.
+- Tap anywhere on a member card to open the bio and scores. Social links open separately. Add one entry per competition to that member's `events` array. Use numbers without quotes for points. The site adds them automatically, so the example above totals 2,100. Use `[]` for a new member with no events. Team rank is entered separately.
 - Each key in `socials` becomes a link label. Use full HTTPS URLs. Blank links stay hidden. The sample profiles link to the team organization.
 
 Check the JSON syntax before committing.

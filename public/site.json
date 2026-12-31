@@ -103,16 +103,14 @@
     ]
   },
   "achievements": {
-    "title": "Hall of Fame",
-    "text": "Sample results",
-    "statLabels": ["1st Place", "2nd Place", "3rd Place", "CTFs Played", "Prize Money"],
-    "groupLabels": ["Champions", "Runners-Up", "Bronze", "Notable Placements"],
-    "currency": "$",
+    "title": "Achievements",
+    "text": "Experience of all members in one.",
+    "columns": ["#", "Event Name", "Year", "Points"],
     "results": [
-      { "place": 1, "name": "Skyline CTF", "year": 2026, "organizer": "", "prize": 0, "url": "" },
-      { "place": 2, "name": "Summit CTF", "year": 2026, "organizer": "", "prize": 0, "url": "" },
-      { "place": 3, "name": "Nightfall CTF", "year": 2025, "organizer": "", "prize": 0, "url": "" },
-      { "place": 8, "name": "Orbit CTF", "year": 2025, "organizer": "", "prize": 0, "url": "" }
+      { "place": 1, "name": "Skyline CTF", "year": 2026, "points": null, "url": "" },
+      { "place": 2, "name": "Summit CTF", "year": 2026, "points": null, "url": "" },
+      { "place": 3, "name": "Nightfall CTF", "year": 2025, "points": null, "url": "" },
+      { "place": 8, "name": "Orbit CTF", "year": 2025, "points": null, "url": "" }
     ]
   },
   "join": {
