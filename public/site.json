@@ -45,10 +45,10 @@
         "name": "Jailoy",
         "events": [
           { "name": "Hack4Gov5", "points": 210 },
-          { "name": "Raijin CTF 2026", "points": 3100 },
+          { "name": "Raijin CTF 2026", "points": 3300 },
           { "name": "Owasp Cebu 2025", "points": 500 },
           { "name": "TUCTF 2026", "points": 100 },
-          { "name": "Hack.LU", "points": 5300 },
+          { "name": "Hack.LU", "points": 4300 },
           { "name": "Asean StartQuest CTF Japan 2026", "points": 4500 }
         ],
         "photo": "avatars/kestrel.svg",
@@ -97,7 +97,7 @@
       {
         "name": "dexL",
         "events": [
-          { "name": "Raijin CTF 2026", "points": 2500 }
+          { "name": "Raijin CTF 2026", "points": 900 }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
