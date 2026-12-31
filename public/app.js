@@ -33,20 +33,24 @@ function showMember({name,role,bio,events=[]},avatar){
   if(bio)add(article,'p',bio)
   const table=add(article,'table',null,'scores')
   const header=table.createTHead().insertRow()
+  add(header,'th','#').scope='col'
   add(header,'th','Events joined ('+events.length+')').scope='col'
   add(header,'th','Points').scope='col'
   const body=table.createTBody()
-  if(!events.length)add(body.insertRow(),'td','No events recorded yet.').colSpan=2
+  if(!events.length)add(body.insertRow(),'td','No events recorded yet.').colSpan=3
   let total=0
   for(const event of events){
     const row=body.insertRow()
+    add(row,'td',event.place?'#'+event.place:'—')
     add(row,'th',event.name).scope='row'
     const scored=Number.isFinite(event.points)
     add(row,'td',scored?event.points.toLocaleString('en-US'):'—')
     if(scored)total+=event.points
   }
   const summary=table.createTFoot().insertRow()
-  add(summary,'th','Total points').scope='row'
+  const label=add(summary,'th','Total points')
+  label.scope='row'
+  label.colSpan=2
   add(summary,'td',total.toLocaleString('en-US'))
 }
 function addMember(grid,member,disciplines){
@@ -289,7 +293,13 @@ function build(data){
       add(copy,'h4',name)
       add(copy,'span',description)
     })
-    d.members?.forEach(member=>addMember(grid,member,data.about.disciplines))
+    d.members?.forEach(member=>{
+      const events=(member.events||[]).map(event=>{
+        const ahead=d.members.filter(m=>m.events?.some(e=>e.name===event.name&&e.points>event.points))
+        return {...event,place:event.place??(Number.isFinite(event.points)?ahead.length+1:null)}
+      })
+      addMember(grid,{...member,events},data.about.disciplines)
+    })
     if(id==='achievements')renderResults(grid,data)
     return a
   })

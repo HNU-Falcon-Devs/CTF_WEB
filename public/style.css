@@ -119,7 +119,14 @@ main section#team{max-width:none;padding-inline:max(4%,calc((100% - 1300px)/2));
 .member-heading .avatar{width:58px;flex:none}
 .scores{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
 .scores th,.scores td{padding:12px;border-bottom:1px solid #392450;font-weight:normal}
-.scores tr>:nth-child(2){text-align:right;white-space:nowrap}
+.scores tr>:last-child{text-align:right;white-space:nowrap}
+.scores tbody td:first-child{color:var(--purple);white-space:nowrap}
+dialog:has(.member-heading){width:min(420px,92vw,50dvh);height:auto;max-height:none;aspect-ratio:9/16;padding:clamp(12px,3vw,24px);overflow:auto}
+dialog:has(.member-heading) .member-heading{flex-direction:column;gap:7px;margin:10px auto 14px}
+dialog:has(.member-heading) .avatar{width:78px}
+dialog:has(.member-heading) p{text-align:center;font-size:14px;margin:12px auto 22px}
+.scores :is(td,th){padding-inline:6px}
+@media(max-width:480px){.scores{font-size:12px}.scores tfoot :is(th,td){font-size:14px}}
 .scores thead{color:#ceaddf;background:#201332}
 .scores tfoot :is(th,td){color:var(--purple);font-size:17px;font-weight:bold;border:0;padding-block:16px}
 .avatar{position:relative;display:grid;place-items:center;overflow:hidden;width:78px;aspect-ratio:1;border:2px solid #735098;background:#28183f;color:#efe4ff;border-radius:50%;font:36px Jersey}
