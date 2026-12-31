@@ -33,12 +33,12 @@ Edit [public/site.json](public/site.json), save it, and refresh the preview. Eve
 | Mouse hover | `hoverEffect` | Use `binary` for 0s and 1s, `hex` for hexadecimal, or `off` to disable. Reduced motion skips this effect. |
 | Navigation | `nav` | Keep all six labels in their current order |
 | Categories | `about.disciplineTitle`, `about.disciplines` | Each entry has a name, description, and icon. Choose `lock`, `web`, `bug`, `eye`, `search`, `chip`, `image`, `phone`, or `board` |
-| Recruitment | `join.skills` | List of short labels |
+| Recruitment | `join.skills`, `join.benefits`, `join.applyUrl` | Use [title, description] pairs for requirements and strings for benefits. Leave the application URL blank to use Contact, or supply an HTTPS form link. |
 | Team profiles | `team.members` | One profile object per member, in display order |
 | Competition history | `achievements.results` | One object per event. See the example below |
 | Hall of Fame | `achievements.statLabels`, `achievements.groupLabels`, `achievements.currency` | Keep the labels in their current order. Counts and prize totals come from the results |
 | Contact details | `contact.email`, `contact.links` | Use full HTTPS links. Leave unused links blank |
-| Footer | `legal`, `status` | Policy text and team status |
+| Footer | `footer`, `legal`, `status` | Policy text and team status |
 
 ### Add a competition
 

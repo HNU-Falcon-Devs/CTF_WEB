@@ -37,7 +37,6 @@
     ]
   },
   "team": {
-    "command": "./team.sh",
     "title": "Team Members",
     "text": "You can view our members and scores in every event.",
     "members": [
@@ -104,7 +103,6 @@
     ]
   },
   "achievements": {
-    "command": "./achievements.sh",
     "title": "Hall of Fame",
     "text": "Sample results",
     "statLabels": ["1st Place", "2nd Place", "3rd Place", "CTFs Played", "Prize Money"],
@@ -118,24 +116,41 @@
     ]
   },
   "join": {
-    "title": "Join Falcon Devs",
-    "text": "Tell us what you enjoy solving, when you're available and one thing you'd like to learn with the team.",
+    "title": "Think You Can Hack It?",
+    "text": "Join Falcon Devs for our next CTF. Tell us what you enjoy solving, when you're available and one thing you'd like to learn with the team.",
+    "needs": "What we need",
+    "offers": "What you get",
+    "apply": "Apply Now",
+    "applyUrl": "",
     "skills": [
-      "Curiosity",
-      "Technical skills",
-      "Teamwork"
+      ["Curiosity", "Follow a clue, test an idea and ask questions when you get stuck."],
+      ["Skills", "Bring experience in a CTF category or a challenge you're learning to solve."],
+      ["Teamwork", "Share your notes and help teammates pick up where you left off."]
+    ],
+    "benefits": [
+      "Compete in regional, national and international CTFs",
+      "Practice with teammates across nine categories",
+      "Compare solutions after each competition",
+      "Track your event history and points"
     ]
   },
   "contact": {
-    "title": "Get in touch",
-    "text": "For recruitment and collaboration",
+    "title": "Get In Touch",
+    "prompt": "ping falcon --contact",
+    "text": "Interested in joining or collaborating? Reach out below.",
     "email": "team@example.com",
     "links": {
       "CTFtime": "",
-      "GitHub": "",
+      "GitHub": "https://github.com/HNU-Falcon-Devs",
+      "Repository": "https://github.com/HNU-Falcon-Devs/CTF_WEB",
       "X": "",
       "LinkedIn": ""
     }
+  },
+  "footer": {
+    "columns": ["Quick Links", "Community", "Socials", "Legal"],
+    "tagline": "Falcon Devs · Holy Name University CTF Team",
+    "rights": "All rights reserved."
   },
   "legal": {
     "Privacy Policy": "This site uses no analytics or cookies. Your hosting provider may log requests.",

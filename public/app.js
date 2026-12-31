@@ -90,7 +90,7 @@ function enableScramble(mode){
   if(mode==='off'||!CSS.highlights||!window.Highlight)return
   const alphabet=mode==='hex'?'0123456789ABCDEF':'01'
   const measure=document.createElement('canvas').getContext('2d')
-  const targets='a,button,h1,h2,h3,h4,p,.prompt,.card,.role,.specialties>span,.row>*,.discipline div>span,footer>*,th,td'
+  const targets='a,button,h1,h2,h3,h4,p,.prompt,.card,.role,.specialties>span,.row>*,.discipline div>span,.perk div,.copyright span,th,td'
   const layer=document.createElement('div')
   layer.className='cipher'
   layer.setAttribute('aria-hidden','true')
@@ -232,6 +232,62 @@ function hallOfFame(section,grid,data){
     }
   })
 }
+function recruitment(section,d){
+  add(section,'p',d.text)
+  const panels=add(section,'div',null,'panels')
+  function panel(title,icon,rows,icons){
+    const box=add(panels,'div',null,'panel')
+    const heading=add(box,'h3')
+    add(heading,'i',icon)
+    heading.append('$ '+title)
+    for(const [i,item] of rows.entries()){
+      const row=add(box,'div',null,'perk')
+      add(row,'i',icons[i]||'✦').setAttribute('aria-hidden','true')
+      const copy=add(row,'div')
+      if(Array.isArray(item)){
+        add(copy,'h4',item[0])
+        copy.append(item[1])
+      }else copy.append(item)
+    }
+  }
+  panel(d.needs,'⌘',d.skills,['ϟ','⌨','◎'])
+  panel(d.offers,'★',d.benefits,['⚑','⚔','◈','↗'])
+  const apply=link(section,d.apply+'  →',/^https:\/\//i.test(d.applyUrl)?d.applyUrl:'#contact')
+  apply.className='apply'
+  apply.rel='noreferrer'
+}
+function contactPanel(section,d){
+  const box=add(section,'div',null,'ping')
+  add(box,'strong','$ ')
+  box.append(d.prompt)
+  add(box,'p','→ '+d.text)
+  if(d.email)link(section,'✉ '+d.email,'mailto:'+d.email).className='email'
+  const links=add(section,'div',null,'networks')
+  for(const [name,url] of Object.entries(d.links)){
+    if(!/^https:\/\//i.test(url))continue
+    const a=link(links,name,url)
+    a.rel='noopener noreferrer'
+    a.target='_blank'
+  }
+}
+function buildFooter(data){
+  const footer=$('footer')
+  const brand=add(footer,'div')
+  brand.append($('.brand img').cloneNode())
+  add(brand,'p',data.footer.tagline)
+  const [quick,community,social,legal]=data.footer.columns.map(label=>{
+    const col=add(footer,'div')
+    add(col,'h3',label)
+    return col
+  })
+  ids.slice(1).forEach((id,i)=>link(i<3?quick:community,data.nav[i+1],'#'+id))
+  for(const a of document.querySelectorAll('.networks a'))social.append(a.cloneNode(true))
+  if(data.contact.email)link(social,data.contact.email,'mailto:'+data.contact.email)
+  for(const [title,body] of Object.entries(data.legal))add(legal,'button',title).onclick=()=>show(title,body)
+  const bottom=add(footer,'div',null,'copyright')
+  add(bottom,'span','© '+new Date().getFullYear()+' '+data.name+'. '+data.footer.rights)
+  add(bottom,'b','STATUS='+data.status)
+}
 function build(data){
   enableScramble(data.hoverEffect)
   document.title=data.name+' — '+data.tagline
@@ -253,9 +309,13 @@ function build(data){
     const section=add($('main'),'section')
     section.id=id
     const d=data[id],title=add(section,'h2')
-    if(d.command)add(title,'small',d.command)
-    else add(title,'span','// ')
+    add(title,'span','// ').setAttribute('aria-hidden','true')
     title.append(d.title)
+    if(id==='join'||id==='contact'){
+      if(id==='join')recruitment(section,d)
+      else contactPanel(section,d)
+      return a
+    }
     add(section,'p',d.text)
     if(d.disciplines)add(section,'h3',d.disciplineTitle,'discipline-title')
     const grid=add(section,'div',null,d.disciplines?'disciplines':'grid')
@@ -268,20 +328,11 @@ function build(data){
       add(copy,'h4',name)
       add(copy,'span',description)
     })
-    d.skills?.forEach(skill=>add(grid,'div',skill,'card'))
     d.members?.forEach(member=>addMember(grid,member,data.about.disciplines))
     if(id==='achievements')hallOfFame(section,grid,d)
-    if(id==='join')link(section,data.nav[ids.indexOf('contact')]+' →','#contact')
-    if(d.email)link(section,d.email,'mailto:'+d.email)
-    if(d.links)for(const [name,url] of Object.entries(d.links)){
-      if(/^https:\/\//i.test(url))link(section,name,url).rel='noreferrer'
-    }
     return a
   })
-  const footer=$('footer')
-  add(footer,'span','© '+new Date().getFullYear()+' '+data.name)
-  for(const [title,body] of Object.entries(data.legal))add(footer,'button',title).onclick=()=>show(title,body)
-  add(footer,'b','● '+data.status)
+  buildFooter(data)
   function active(){
     let index=ids.findLastIndex(id=>$('#'+id).getBoundingClientRect().top<=innerHeight*.4)
     if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)index=ids.length-1
@@ -324,7 +375,8 @@ function build(data){
         const topics=(d.disciplines||[]).map(item=>item.name+' — '+item.description)
         const roster=(d.members||[]).map(m=>[m.name,m.role,...(m.skills||[])].join(' — '))
         const results=(d.results||[]).map(r=>'#'+r.place+' '+r.name+' '+r.year+(r.prize?' · '+d.currency+r.prize:''))
-        reply=[d.title,d.text,...topics,...(d.skills||[]),...roster,...results,d.email].filter(Boolean).join('\n')
+        const needs=(d.skills||[]).map(pair=>pair.join(' — '))
+        reply=[d.title,d.text,...topics,...needs,...(d.benefits||[]),...roster,...results,d.email].filter(Boolean).join('\n')
       }
       log.textContent=(log.textContent+'\n'+data.prompt+' '+cmd+'\n'+reply).slice(-8000)
       modal.scrollTop=modal.scrollHeight
