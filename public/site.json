@@ -164,9 +164,9 @@
     "results": [
       { "place": 8, "name": "Hack4Gov5", "year": 2026, "points": null, "url": "" },
       { "place": 31, "name": "Raijin CTF", "year": 2026, "points": null, "url": "" },
-      { "place": 7, "name": "Owasp Cebu CTF", "year": 2025, "points": null, "url": "" },
+      { "place": 7, "name": "Owasp Cebu", "year": 2025, "points": null, "url": "" },
       { "place": 97, "name": "TUCTF", "year": 2026, "points": null, "url": "" },
-      { "place": 40, "name": "Asean StartQuest CTF Japan 2026", "year": 2026, "points": null, "url": "" }
+      { "place": 40, "name": "Asean StartQuest CTF Japan", "year": 2026, "points": null, "url": "" }
     ]
   },
   "join": {
