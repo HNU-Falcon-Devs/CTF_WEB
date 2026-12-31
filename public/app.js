@@ -1,4 +1,4 @@
-const ids=['home','about','team','achievements','blog','join','contact']
+const ids=['home','about','team','achievements','join','contact']
 const modal=$('dialog'),article=$('article'),intro=$('#intro'),sound=$('audio')
 function add(parent,tag,text,cls){
   const el=document.createElement(tag)
@@ -74,17 +74,7 @@ function build(data){
       const row=add(section,'div',null,'row')
       result.forEach((part,j)=>add(row,j?'span':'strong',part))
     })
-    function post(parent,p){
-      const card=add(parent,'a',null,'card')
-      card.href='#blog/'+encodeURIComponent(p.slug)
-      add(card,'strong',p.tag)
-      card.append(p.title+' ↗')
-    }
-    if(d.posts){
-      d.posts.slice(0,3).forEach(p=>post(grid,p))
-      link(section,d.all+' →','#blog/all')
-    }
-    if(id==='join')link(section,data.nav[6]+' →','#contact')
+    if(id==='join')link(section,data.nav[ids.indexOf('contact')]+' →','#contact')
     if(d.email)link(section,d.email,'mailto:'+d.email)
     if(d.links)for(const [name,url] of Object.entries(d.links)){
       if(/^https:\/\//i.test(url))link(section,name,url).rel='noreferrer'
@@ -97,33 +87,15 @@ function build(data){
   add(footer,'b','● '+data.status)
   function active(){
     let index=ids.findLastIndex(id=>$('#'+id).getBoundingClientRect().top<=innerHeight*.4)
-    if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)index=6
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)index=ids.length-1
     nav.forEach((a,i)=>a.classList.toggle('active',i===index))
   }
   addEventListener('scroll',active,{passive:true})
   active()
   function route(){
-    if(location.hash.startsWith('#blog/')){
-      const p=data.blog.posts.find(p=>'#blog/'+encodeURIComponent(p.slug)===location.hash)
-      if(p){
-        show(p.title,p.body)
-        link(article,'← '+data.blog.all,'#blog/all')
-      }else{
-        show(data.blog.all)
-        const list=add(article,'div',null,'grid')
-        data.blog.posts.forEach(p=>post(list,p))
-      }
-    }else{
-      modal.close()
-      const id=location.hash.slice(1)
-      if(ids.includes(id))$('#'+id).scrollIntoView()
-    }
-  }
-  modal.onclose=()=>{
-    if(location.hash.startsWith('#blog/')){
-      history.replaceState(null,'','#blog')
-      $('#blog').scrollIntoView()
-    }
+    modal.close()
+    const id=location.hash.slice(1)
+    if(ids.includes(id))$('#'+id).scrollIntoView()
   }
   function reveal(){
     document.body.classList.remove('waiting')
@@ -153,7 +125,7 @@ function build(data){
       if(ids.includes(cmd)){
         const d=data[cmd]
         const topics=(d.disciplines||[]).map(item=>item.name+' — '+item.description)
-        reply=[d.title,d.text,...topics,...(d.skills||[]),...(d.members||[]).map(m=>m.slice(0,2).join(' — ')),...(d.results||[]).map(r=>r.join(' ')),...(d.posts||[]).map(p=>p.title),d.email].filter(Boolean).join('\n')
+        reply=[d.title,d.text,...topics,...(d.skills||[]),...(d.members||[]).map(m=>m.slice(0,2).join(' — ')),...(d.results||[]).map(r=>r.join(' ')),d.email].filter(Boolean).join('\n')
       }
       log.textContent=(log.textContent+'\n'+data.prompt+' '+cmd+'\n'+reply).slice(-8000)
       modal.scrollTop=modal.scrollHeight

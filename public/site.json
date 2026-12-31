@@ -16,7 +16,6 @@
     "About",
     "Team",
     "Achievements",
-    "Blog",
     "Join",
     "Contact"
   ],
@@ -85,25 +84,6 @@
         "Orbit CTF",
         "2025"
       ]
-    ]
-  },
-  "blog": {
-    "title": "Blog & Writeups",
-    "text": "Team notes and competition writeups",
-    "all": "All posts",
-    "posts": [
-      {
-        "slug": "first-ctf",
-        "title": "Your first team CTF",
-        "tag": "Guide",
-        "body": "Pick one challenge that interests you and post its name in the team channel. Pair up with someone who wants to learn the same category.\n\nKeep a shared note with the challenge description, your observations and what you tried. When you get stuck, those notes give a teammate a place to start."
-      },
-      {
-        "slug": "field-notes",
-        "title": "From field notes to a writeup",
-        "tag": "Team",
-        "body": "Start with the observation that made the puzzle click. Explain how you tested the idea and include enough context for a teammate to follow along.\n\nBefore publishing, check the event rules and remove any private details."
-      }
     ]
   },
   "join": {
