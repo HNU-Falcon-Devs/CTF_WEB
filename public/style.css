@@ -24,6 +24,12 @@ nav a.active:after{content:'';position:absolute;inset:auto 0 -6px;height:2px;bac
 #terminal{border:1px solid #7243ad;color:var(--purple);padding:5px 12px;gap:7px;border-radius:5px;font-size:13px}
 #home{height:100svh;min-height:620px;position:relative;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse 66% 36% at 50% 98%,#7627ce,transparent),radial-gradient(ellipse at center,#290e4b 0%,#10061e 46%,#05020c 85%)}
 #woods,#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+/* Fade both sides of the forest floor together without moving the sticky layer. */
+body:not(.waiting) #home::after{
+  content:'';position:absolute;inset:auto 0 0;height:clamp(144px,23svh,240px);
+  transform:translateY(55%);z-index:-1;pointer-events:none;
+  background:linear-gradient(transparent 0%,#09041433 14%,#090414cc 33%,#090414 44% 46%,#090414db 58%,#09041440 82%,transparent);
+}
 #sky{mask-image:radial-gradient(ellipse 48% 58%,transparent 22%,#0009 75%,black),linear-gradient(black,transparent 88%);mask-composite:intersect}
 canvas{image-rendering:pixelated}
 .hero{text-align:center;padding-top:32px;width:100%}
