@@ -104,36 +104,17 @@
     ]
   },
   "achievements": {
+    "command": "./achievements.sh",
     "title": "Hall of Fame",
     "text": "Sample results",
-    "stats": {
-      "1st Place": 1,
-      "2nd Place": 1,
-      "3rd Place": 1,
-      "CTFs Played": 4,
-      "Prize Money": "$0"
-    },
+    "statLabels": ["1st Place", "2nd Place", "3rd Place", "CTFs Played", "Prize Money"],
+    "groupLabels": ["Champions", "Runners-Up", "Bronze", "Notable Placements"],
+    "currency": "$",
     "results": [
-      [
-        "1st",
-        "Skyline CTF",
-        "2026"
-      ],
-      [
-        "2nd",
-        "Summit CTF",
-        "2026"
-      ],
-      [
-        "3rd",
-        "Nightfall CTF",
-        "2025"
-      ],
-      [
-        "8th",
-        "Orbit CTF",
-        "2025"
-      ]
+      { "place": 1, "name": "Skyline CTF", "year": 2026, "organizer": "", "prize": 0, "url": "" },
+      { "place": 2, "name": "Summit CTF", "year": 2026, "organizer": "", "prize": 0, "url": "" },
+      { "place": 3, "name": "Nightfall CTF", "year": 2025, "organizer": "", "prize": 0, "url": "" },
+      { "place": 8, "name": "Orbit CTF", "year": 2025, "organizer": "", "prize": 0, "url": "" }
     ]
   },
   "join": {

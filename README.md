@@ -35,10 +35,20 @@ Edit [public/site.json](public/site.json), save it, and refresh the preview. Eve
 | Categories | `about.disciplineTitle`, `about.disciplines` | Each entry has a name, description, and icon. Choose `lock`, `web`, `bug`, `eye`, `search`, `chip`, `image`, `phone`, or `board` |
 | Recruitment | `join.skills` | List of short labels |
 | Team profiles | `team.members` | One profile object per member, in display order |
-| Competition history | `achievements.results` | One `["Place", "Event", "Year"]` per result |
-| Hall of Fame totals | `achievements.stats` | Update totals separately when results change |
+| Competition history | `achievements.results` | One object per event. See the example below |
+| Hall of Fame | `achievements.statLabels`, `achievements.groupLabels`, `achievements.currency` | Keep the labels in their current order. Counts and prize totals come from the results |
 | Contact details | `contact.email`, `contact.links` | Use full HTTPS links. Leave unused links blank |
 | Footer | `legal`, `status` | Policy text and team status |
+
+### Add a competition
+
+Add a result to `achievements.results` in [public/site.json](public/site.json).
+
+```json
+{ "place": 1, "name": "Skyline CTF", "year": 2026, "organizer": "", "prize": 0, "url": "" }
+```
+
+Use numbers for place and prize. Use the same currency for every event. The first three places get medal cards and other ranks appear under Notable Placements. Leave the organizer and URL blank to hide them. An HTTPS URL makes the card clickable.
 
 ### Add a team member
 

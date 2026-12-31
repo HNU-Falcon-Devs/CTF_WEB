@@ -158,6 +158,80 @@ function enableScramble(mode){
   })
   for(const type of ['scroll','resize','pointerdown','keydown','blur'])window.addEventListener(type,clear,true)
 }
+function hallOfFame(section,grid,data){
+  const {results,statLabels,groupLabels,currency}=data
+  const groups=[[],[],[],[]]
+  let winnings=0
+  for(const event of results){
+    const rank=Number(event.place)
+    const group=[1,2,3].includes(rank)?rank-1:3
+    groups[group].push(event)
+    if(Number.isFinite(event.prize))winnings+=event.prize
+  }
+  const money=value=>currency+value.toLocaleString('en-US',{maximumFractionDigits:2})
+  const colors=['gold','silver','bronze','violet','gold']
+  const icons=['cup','medal','medal','flag','coin']
+  function icon(parent,index){
+    add(parent,'i',null,'award-icon '+icons[index]).setAttribute('aria-hidden','true')
+  }
+  grid.className='totals'
+  const values=[groups[0].length,groups[1].length,groups[2].length,results.length,winnings]
+  const numbers=values.map((value,i)=>{
+    const stat=add(grid,'div',null,'stat '+colors[i])
+    icon(stat,i)
+    const number=add(stat,'strong',i===4?money(value):value)
+    add(stat,'span',statLabels[i])
+    return number
+  })
+  if(!motion.matches){
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return
+      observer.disconnect()
+      const start=performance.now()
+      function count(now){
+        const t=motion.matches?1:Math.min(1,Math.max(0,(now-start)/800))
+        numbers.forEach((number,i)=>{
+          const value=t===1?values[i]:Math.round(values[i]*(1-(1-t)**3))
+          const text=i===4?money(value):String(value)
+          if(number.textContent!==text)number.textContent=text
+        })
+        if(t<1)requestAnimationFrame(count)
+      }
+      requestAnimationFrame(count)
+    })
+    observer.observe(grid)
+  }
+  const compact=groups.slice(0,3).every(list=>list.length<=1)
+  const podium=add(section,'div',null,compact?'podium compact':'podium')
+  groups.forEach((events,index)=>{
+    if(!events.length)return
+    const group=add(index===3?section:podium,'div',null,'placements '+colors[index])
+    const heading=add(group,'h3')
+    icon(heading,index)
+    heading.append(groupLabels[index])
+    const list=add(group,'div',null,'events')
+    for(const event of events){
+      const linked=/^https:\/\//i.test(event.url)&&URL.canParse(event.url)
+      const card=add(list,linked?'a':'div',null,'result')
+      if(linked){
+        card.href=event.url
+        card.target='_blank'
+        card.rel='noopener noreferrer'
+      }
+      const top=add(card,'div',null,'rank')
+      if(index<3)icon(top,index)
+      add(top,'strong','#'+event.place)
+      if(index===3)add(top,'span',event.year)
+      add(card,'h4',event.name+(linked?' ↗':''))
+      if(event.organizer)add(card,'small',event.organizer)
+      if(index<3||event.prize>0){
+        const badges=add(card,'div',null,'result-meta')
+        if(index<3)add(badges,'span',event.year)
+        if(event.prize>0)add(badges,'b',money(event.prize))
+      }
+    }
+  })
+}
 function build(data){
   enableScramble(data.hoverEffect)
   document.title=data.name+' — '+data.tagline
@@ -179,7 +253,7 @@ function build(data){
     const section=add($('main'),'section')
     section.id=id
     const d=data[id],title=add(section,'h2')
-    if(id==='team')add(title,'small',d.command)
+    if(d.command)add(title,'small',d.command)
     else add(title,'span','// ')
     title.append(d.title)
     add(section,'p',d.text)
@@ -196,15 +270,7 @@ function build(data){
     })
     d.skills?.forEach(skill=>add(grid,'div',skill,'card'))
     d.members?.forEach(member=>addMember(grid,member,data.about.disciplines))
-    if(d.stats)Object.entries(d.stats).forEach(([label,value])=>{
-      const card=add(grid,'div',null,'card')
-      add(card,'strong',value)
-      card.append(label)
-    })
-    d.results?.forEach(result=>{
-      const row=add(section,'div',null,'row')
-      result.forEach((part,j)=>add(row,j?'span':'strong',part))
-    })
+    if(id==='achievements')hallOfFame(section,grid,d)
     if(id==='join')link(section,data.nav[ids.indexOf('contact')]+' →','#contact')
     if(d.email)link(section,d.email,'mailto:'+d.email)
     if(d.links)for(const [name,url] of Object.entries(d.links)){
@@ -257,7 +323,8 @@ function build(data){
         const d=data[cmd]
         const topics=(d.disciplines||[]).map(item=>item.name+' — '+item.description)
         const roster=(d.members||[]).map(m=>[m.name,m.role,...(m.skills||[])].join(' — '))
-        reply=[d.title,d.text,...topics,...(d.skills||[]),...roster,...(d.results||[]).map(r=>r.join(' ')),d.email].filter(Boolean).join('\n')
+        const results=(d.results||[]).map(r=>'#'+r.place+' '+r.name+' '+r.year+(r.prize?' · '+d.currency+r.prize:''))
+        reply=[d.title,d.text,...topics,...(d.skills||[]),...roster,...results,d.email].filter(Boolean).join('\n')
       }
       log.textContent=(log.textContent+'\n'+data.prompt+' '+cmd+'\n'+reply).slice(-8000)
       modal.scrollTop=modal.scrollHeight
