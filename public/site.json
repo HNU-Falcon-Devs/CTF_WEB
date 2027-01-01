@@ -217,6 +217,9 @@
             "place": 1
           },
           {
+            "name": "DICT Startup Challenge 2026"
+          },
+          {
             "name": "Raijin CTF 2026",
             "points": 2400
           }
@@ -231,6 +234,13 @@
       {
         "name": "Chess_player",
         "events": [
+          {
+            "name": "30th Philippine Statistics Quiz 2026",
+            "place": 1
+          },
+          {
+            "name": "DICT Startup Challenge 2026"
+          },
           {
             "name": "Raijin CTF 2026",
             "points": 100
@@ -275,6 +285,19 @@
       "Year"
     ],
     "results": [
+      {
+        "name": "30th Philippine Statistics Quiz",
+        "year": 2026,
+        "category": "Statistics",
+        "place": 1,
+        "result": "Champion"
+      },
+      {
+        "name": "DICT Startup Challenge",
+        "year": 2026,
+        "category": "Startup",
+        "result": "Participated"
+      },
       {
         "name": "Academic Programming Contest",
         "year": 2026,
