@@ -1,7 +1,7 @@
 {
   "name": "Falcon Devs",
   "prompt": "root@falcon:~$",
-  "tagline": "Regional - National - International CTF Team",
+  "tagline": "Build. Innovate. Compete. Inspire.",
   "actions": [
     "Our Achievements",
     "Join Us"
@@ -15,183 +15,345 @@
   "nav": [
     "Home",
     "About",
-    "Team",
+    "Members",
     "Achievements",
-    "Join",
+    "Projects",
+    "Join Us",
     "Contact"
   ],
   "about": {
     "title": "About Falcon Devs",
-    "text": "We're a Capture the Flag team. We take apart unfamiliar systems, solve puzzles together and publish what we learn.",
-    "disciplineTitle": "Our Categories",
+    "text": "Falcon Devs brings together students at Holy Name University to build software, explore startup ideas and compete in technology events.",
+    "disciplineTitle": "Our Specializations",
     "disciplines": [
-      { "icon": "lock", "name": "Cryptography", "description": "Ciphers, math & broken crypto" },
-      { "icon": "web", "name": "Web Exploitation", "description": "Apps, APIs & server logic" },
-      { "icon": "bug", "name": "Pwn", "description": "Memory corruption & exploits" },
-      { "icon": "eye", "name": "OSINT", "description": "Open-source investigation" },
-      { "icon": "search", "name": "Digital Forensics", "description": "Disks, memory & traffic" },
-      { "icon": "chip", "name": "Reverse Engineering", "description": "Binaries & obfuscation" },
-      { "icon": "image", "name": "Steganography", "description": "Hidden messages in images & audio" },
-      { "icon": "phone", "name": "Mobile Security", "description": "Android & iOS app challenges" },
-      { "icon": "board", "name": "Hardware", "description": "Circuits, signals & embedded devices" }
-    ]
+      {
+        "icon": "lock",
+        "name": "Cybersecurity & CTF",
+        "description": "Security challenges and digital forensics"
+      },
+      {
+        "icon": "board",
+        "name": "Hackathons",
+        "description": "Rapid prototyping in teams"
+      },
+      {
+        "icon": "eye",
+        "name": "Startup & Entrepreneurship",
+        "description": "Customer interviews and product pitches"
+      },
+      {
+        "icon": "web",
+        "name": "Competitive Programming",
+        "description": "Algorithms and timed problem solving"
+      },
+      {
+        "icon": "web",
+        "name": "Web Development",
+        "description": "Websites, APIs and online tools"
+      },
+      {
+        "icon": "phone",
+        "name": "Mobile Development",
+        "description": "Android and iOS applications"
+      },
+      {
+        "icon": "chip",
+        "name": "Artificial Intelligence",
+        "description": "Machine learning and intelligent tools"
+      },
+      {
+        "icon": "image",
+        "name": "UI/UX Design",
+        "description": "User research and interface design"
+      },
+      {
+        "icon": "search",
+        "name": "Research & Innovation",
+        "description": "Experiments and proof of concept builds"
+      }
+    ],
+    "mission": {
+      "Mission": "Help students learn by building projects together, testing ideas in competitions and sharing what works.",
+      "Vision": "A campus where students can take an idea from a first sketch to a working product that serves their community."
+    }
   },
   "team": {
-    "title": "Team Members",
-    "text": "You can view our members and scores in every event.",
+    "title": "Members",
+    "text": "Select a member to explore their projects, awards and competition history.",
     "members": [
-
       {
         "name": "Jailoy",
         "events": [
-          { "name": "Hack4Gov5 2026", "points": 210 },
-          { "name": "Raijin CTF 2026", "points": 3300 },
-          { "name": "Owasp Cebu 2025", "points": 500 },
-          { "name": "TUCTF 2026", "points": 100 },
-          { "name": "Hack.LU 2024", "points": 4300 },
-          { "name": "Asean StartQuest CTF Japan 2026", "points": 4500 }
+          {
+            "name": "Hack4Gov5 2026",
+            "points": 210
+          },
+          {
+            "name": "Raijin CTF 2026",
+            "points": 3300
+          },
+          {
+            "name": "Owasp Cebu 2025",
+            "points": 500
+          },
+          {
+            "name": "TUCTF 2026",
+            "points": 100
+          },
+          {
+            "name": "Hack.LU 2024",
+            "points": 4300
+          },
+          {
+            "name": "Asean StartQuest CTF Japan 2026",
+            "points": 4500
+          }
         ],
         "photo": "avatars/kestrel.svg",
         "role": "Member",
-        "skills": ["Web Exploitation", "OSINT"],
+        "skills": [
+          "Web Exploitation",
+          "OSINT"
+        ],
         "bio": "I build web challenges and coordinate our competition weekends.",
-        "socials": { "GitHub": "https://github.com/Jaiiloy" }
+        "socials": {
+          "GitHub": "https://github.com/Jaiiloy"
+        }
       },
-
       {
         "name": "Ekzd",
         "events": [
-          { "name": "Hack4Gov5 2026" }
+          {
+            "name": "Hack4Gov5 2026"
+          }
         ],
         "photo": "avatars/vega.svg",
         "role": "Member",
-        "skills": ["Reverse Engineering", "Pwn"],
+        "skills": [
+          "Reverse Engineering",
+          "Pwn"
+        ],
         "bio": "I work on binary puzzles and write up our solutions.",
-        "socials": { "GitHub": "https://github.com/Syris-EkzD" }
+        "socials": {
+          "GitHub": "https://github.com/Syris-EkzD"
+        }
       },
-
       {
         "name": "sudo",
         "events": [
-          { "name": "Hack4Gov5 2026", "points": 200 }
+          {
+            "name": "Hack4Gov5 2026",
+            "points": 200
+          }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
-        "skills": ["OSINT", "Digital Forensics"],
+        "skills": [
+          "OSINT",
+          "Digital Forensics"
+        ],
         "bio": "I look for location clues in challenge photos and maps.",
-        "socials": { "GitHub": "https://github.com/Ryel-Del" }
+        "socials": {
+          "GitHub": "https://github.com/Ryel-Del"
+        }
       },
-
       {
         "name": "alexs",
         "events": [
-          { "name": "Hack4Gov5 2026" }
+          {
+            "name": "Hack4Gov5 2026"
+          }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
-        "skills": ["OSINT", "Digital Forensics"],
+        "skills": [
+          "OSINT",
+          "Digital Forensics"
+        ],
         "bio": "I look for location clues in challenge photos and maps.",
-        "socials": { "GitHub": "https://github.com/Al-Ces123" }
+        "socials": {
+          "GitHub": "https://github.com/Al-Ces123"
+        }
       },
-
       {
         "name": "dexL",
         "events": [
-          { "name": "Raijin CTF 2026", "points": 900 }
+          {
+            "name": "Raijin CTF 2026",
+            "points": 900
+          }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
-        "skills": ["OSINT", "Digital Forensics"],
+        "skills": [
+          "OSINT",
+          "Digital Forensics"
+        ],
         "bio": "I look for location clues in challenge photos and maps.",
-        "socials": { "GitHub": "https://github.com/itsMarchus" }
+        "socials": {
+          "GitHub": "https://github.com/itsMarchus"
+        }
       },
-
       {
         "name": "Crispy",
-        "events": [
-
-        ],
+        "events": [],
         "photo": "avatars/nova.svg",
         "role": "Member",
-        "skills": ["OSINT", "Digital Forensics"],
+        "skills": [
+          "OSINT",
+          "Digital Forensics"
+        ],
         "bio": "I look for location clues in challenge photos and maps.",
-        "socials": { "GitHub": "https://github.com/Haerin30" }
+        "socials": {
+          "GitHub": "https://github.com/Haerin30"
+        }
       },
-
       {
         "name": "Emzi",
-        "events": [
-          
-        ],
+        "events": [],
         "photo": "avatars/nova.svg",
         "role": "Member",
-        "skills": ["OSINT", "Digital Forensics"],
+        "skills": [
+          "OSINT",
+          "Digital Forensics"
+        ],
         "bio": "I look for location clues in challenge photos and maps.",
-        "socials": { "GitHub": "https://github.com/mjMelicor" }
+        "socials": {
+          "GitHub": "https://github.com/mjMelicor"
+        }
       },
-
       {
         "name": "community",
         "events": [
-          { "name": "Raijin CTF 2026", "points": 2400 }
+          {
+            "name": "Raijin CTF 2026",
+            "points": 2400
+          }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
-        "skills": ["OSINT", "Digital Forensics"],
+        "skills": [
+          "OSINT",
+          "Digital Forensics"
+        ],
         "bio": "I look for location clues in challenge photos and maps.",
-        "socials": { "GitHub": "https://github.com/Cooomunity" }
+        "socials": {
+          "GitHub": "https://github.com/Cooomunity"
+        }
       },
-
       {
         "name": "Chess_player",
         "events": [
-          { "name": "Raijin CTF 2026", "points": 100 }
+          {
+            "name": "Raijin CTF 2026",
+            "points": 100
+          }
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
-        "skills": ["OSINT", "Digital Forensics"],
+        "skills": [
+          "OSINT",
+          "Digital Forensics"
+        ],
         "bio": "I look for location clues in challenge photos and maps.",
-        "socials": { "GitHub": "https://github.com/ralphsymone08" }
+        "socials": {
+          "GitHub": "https://github.com/ralphsymone08"
+        }
       }
-
-
     ]
   },
   "achievements": {
     "title": "Achievements",
-    "text": "Experience of all members in one.",
-    "columns": ["#", "Event Name", "Year", "Points"],
+    "text": "Explore our competition results, awards and recognitions. Select an event to meet the team behind it.",
+    "columns": [
+      "Rank",
+      "Event",
+      "Category",
+      "Year"
+    ],
     "results": [
-      { "place": 8, "name": "Hack4Gov5", "year": 2026, "points": null, "url": "" },
-      { "place": 31, "name": "Raijin CTF", "year": 2026, "points": null, "url": "" },
-      { "place": 7, "name": "Owasp Cebu", "year": 2025, "points": null, "url": "" },
-      { "place": 97, "name": "TUCTF", "year": 2026, "points": null, "url": "" },
-      { "place": 40, "name": "Asean StartQuest CTF Japan", "year": 2026, "points": null, "url": "" }
+      {
+        "place": 8,
+        "name": "Hack4Gov5",
+        "year": 2026,
+        "points": null,
+        "url": "",
+        "category": "CTF"
+      },
+      {
+        "place": 31,
+        "name": "Raijin CTF",
+        "year": 2026,
+        "points": null,
+        "url": "",
+        "category": "CTF"
+      },
+      {
+        "place": 7,
+        "name": "Owasp Cebu",
+        "year": 2025,
+        "points": null,
+        "url": "",
+        "category": "CTF"
+      },
+      {
+        "place": 97,
+        "name": "TUCTF",
+        "year": 2026,
+        "points": null,
+        "url": "",
+        "category": "CTF"
+      },
+      {
+        "place": 40,
+        "name": "Asean StartQuest CTF Japan",
+        "year": 2026,
+        "points": null,
+        "url": "",
+        "category": "CTF"
+      }
+    ],
+    "filters": [
+      "All",
+      "CTF",
+      "Hackathon",
+      "Startup",
+      "Programming",
+      "Others"
     ]
   },
   "join": {
-    "title": "Think You Can Hack It?",
-    "text": "Join Falcon Devs for our next CTF. Tell us what you enjoy solving, when you're available and one thing you'd like to learn with the team.",
+    "title": "Join Falcon Devs",
+    "text": "Tell us what you want to build, design or research. You can also join a team for a hackathon, startup pitch or CTF.",
     "needs": "What we need",
     "offers": "What you get",
     "apply": "Apply Now",
     "applyUrl": "",
     "skills": [
-      ["Curiosity", "Follow a clue, test an idea and ask questions when you get stuck."],
-      ["Skills", "Bring experience in a CTF category or a challenge you're learning to solve."],
-      ["Teamwork", "Share your notes and help teammates pick up where you left off."]
+      [
+        "Curiosity",
+        "Follow a clue, test an idea and ask questions when you get stuck."
+      ],
+      [
+        "Skills",
+        "Bring a skill you enjoy using or one you want to learn."
+      ],
+      [
+        "Teamwork",
+        "Share your notes and help teammates pick up where you left off."
+      ]
     ],
     "benefits": [
-      "Compete in regional, national and international CTFs",
-      "Practice with teammates across nine categories",
-      "Compare solutions after each competition",
-      "Track your event history and points"
+      "Build a portfolio with teammates",
+      "Practice for competitions and pitch events",
+      "Get feedback on prototypes and research",
+      "Share your work on the organization blog"
     ]
   },
   "contact": {
     "title": "Get In Touch",
     "prompt": "ping falcon --contact",
-    "text": "Interested in joining or collaborating? Reach out below.",
+    "text": "For membership, collaborations and sponsorship inquiries, reach out below.",
     "email": "team@example.com",
     "links": {
       "CTFtime": "",
@@ -202,8 +364,13 @@
     }
   },
   "footer": {
-    "columns": ["Quick Links", "Community", "Socials", "Legal"],
-    "tagline": "Falcon Devs · Holy Name University CTF Team",
+    "columns": [
+      "Quick Links",
+      "Community",
+      "Socials",
+      "Legal"
+    ],
+    "tagline": "Falcon Devs · Holy Name University",
     "rights": "All rights reserved."
   },
   "legal": {
@@ -211,5 +378,20 @@
     "Terms of Service": "Use the material for learning and in environments where you have permission.",
     "Responsible Disclosure": "Please report security concerns privately to our team email."
   },
-  "status": "Active"
+  "status": "Active",
+  "pageTitle": "Falcon Devs — Organization Portfolio & Achievement Hub",
+  "projects": {
+    "title": "Projects",
+    "text": "Explore our applications, startup ideas and experiments.",
+    "items": [
+      {
+        "name": "Falcon Devs Portfolio",
+        "category": "Web Development",
+        "description": "Our organization website connects member profiles with competition results, projects and blog posts. The team can publish updates by editing JSON.",
+        "url": "https://github.com/HNU-Falcon-Devs/CTF_WEB",
+        "linkLabel": "View source",
+        "members": []
+      }
+    ]
+  }
 }

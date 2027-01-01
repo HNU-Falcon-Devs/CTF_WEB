@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/logo.png" alt="Society of Young Computer Professionals, Holy Name University" width="112">
   <h1>Falcon Devs</h1>
-  <p>CTF team website with a pixel-art eagle, competition results, and team profiles.</p>
+  <p>Organization portfolio with projects, member profiles, competition results and a JSON blog.</p>
   <a href="public/site.json">Edit site content</a> ·
   <a href="#local-preview">Local preview</a> ·
   <a href="#deploy-on-vercel">Deploy on Vercel</a>
@@ -23,6 +23,12 @@ python -m http.server 8017 --bind 127.0.0.1 --directory public
 
 Open [localhost on port 8017](http://127.0.0.1:8017/). Use the server because opening `index.html` directly can prevent the browser from loading the JSON file. Press Ctrl+C to stop the server.
 
+## Publish a blog post
+
+Edit only [public/blog.json](public/blog.json). Duplicate an object inside `posts`, separate entries with commas, and change its fields. Give each post a unique lowercase slug using letters, digits and hyphens. Use YYYY-MM-DD dates and `\n\n` for paragraph breaks. The body is plain text. The newest five posts appear first.
+
+Set `published` to `false` to hide a post from the site. The JSON is public, so keep private drafts elsewhere. Commit the file to your deployment branch to publish. Share a post with `/#blog/your-slug`. The Blog navigation label comes from the blog title.
+
 ## Update the site
 
 Edit [public/site.json](public/site.json), save it, and refresh the preview. Everything in this file is public.
@@ -31,7 +37,7 @@ Edit [public/site.json](public/site.json), save it, and refresh the preview. Eve
 | --- | --- | --- |
 | Team identity | `name`, `tagline`, `prompt` | Plain text |
 | Mouse hover | `hoverEffect` | Use `binary` for 0s and 1s, `hex` for hexadecimal, or `off` to disable. Reduced motion skips this effect. |
-| Navigation | `nav` | Keep all six labels in their current order |
+| Navigation | `nav` | Keep all seven labels (Blog is inserted automatically) in their current order |
 | Categories | `about.disciplineTitle`, `about.disciplines` | Each entry has a name, description, and icon. Choose `lock`, `web`, `bug`, `eye`, `search`, `chip`, `image`, `phone`, or `board` |
 | Recruitment | `join.skills`, `join.benefits`, `join.applyUrl` | Use [title, description] pairs for requirements and strings for benefits. Leave the application URL blank to use Contact, or supply an HTTPS form link. |
 | Team profiles | `team.members` | One profile object per member, in display order |
@@ -98,7 +104,7 @@ Open **Terminal** and type `help` to list commands. The terminal reads site cont
 
 | Command | Action |
 | --- | --- |
-| `about`, `team`, `achievements`, `join`, `contact` | Show the corresponding section in the terminal |
+| `about`, `team`, `achievements`, `projects`, `blog`, `join`, `contact` | Show the corresponding section in the terminal |
 | `home` | Close the terminal and return to the homepage |
 | `clear` | Clear the terminal history |
 | `exit` | Close the terminal |
@@ -113,3 +119,34 @@ Before publishing, replace the sample roster, results, and `team@example.com`. R
 4. Deploy and open the deployment URL in a fresh tab. Test the eagle, audio, homepage fade, and the contact link.
 
 The Jersey 10 font is distributed with its [SIL Open Font License](public/OFL.txt).
+
+## Organization achievements and projects
+
+Edit `public/site.json`. In `achievements.filters`, keep All first and Others last. Categories outside the middle labels appear under Others. Use the following examples only for real records.
+
+For `achievements.results`, set a numeric `place` for ranked events or a text `result` for recognition. Optional `prize` includes the currency. Put public files inside `public/` and use relative paths. Only share photos and certificates you have permission to publish.
+
+```json
+{
+  "name": "Campus Demo Day",
+  "year": 2026,
+  "category": "Startup",
+  "result": "Finalist",
+  "description": "Presented our prototype.",
+  "prize": "PHP 5,000",
+  "certificates": ["media/certificate.pdf"],
+  "photos": ["media/demo.jpg"]
+}
+```
+
+Add a matching entry to each participant’s `events`. The name must match the event name plus year. Individual points and place are optional. Without a recorded individual place, the profile shows a team-relative ranking for scored entries. Use the member’s `awards` array for standalone award names.
+
+```json
+{"name":"Campus Demo Day 2026","role":"Presenter","contribution":"Led the live demo","award":"Best Speaker"}
+```
+
+Add entries to `projects.items`. Exact member names link the project to their profiles.
+
+```json
+{"name":"Campus App","category":"Mobile Development","description":"A student timetable.","url":"","linkLabel":"View project","members":["Member name"]}
+```

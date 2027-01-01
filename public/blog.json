@@ -1,0 +1,18 @@
+{
+  "title": "Blog",
+  "text": "Team updates, competition notes and project stories.",
+  "more": "Show more posts",
+  "empty": "No posts yet.",
+  "posts": [
+    {
+      "slug": "welcome-to-falcon-devs",
+      "title": "Welcome to the Falcon Devs blog",
+      "date": "2027-01-01",
+      "author": "Falcon Devs",
+      "category": "Team news",
+      "summary": "A place for the stories behind our scores and the projects we build together.",
+      "body": "Our Achievements page shows where we placed. Here, we’ll share what happened along the way, from the clue that unlocked a challenge to the first working demo of a project.\n\nHave a story from a competition, hackathon or startup project? Send the team a short recap and one lesson you’d like to pass on.",
+      "published": true
+    }
+  ]
+}

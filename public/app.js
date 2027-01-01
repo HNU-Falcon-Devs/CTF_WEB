@@ -1,4 +1,4 @@
-const ids=['home','about','team','achievements','join','contact']
+const ids=['home','about','team','achievements','projects','blog','join','contact']
 const modal=$('dialog'),article=$('article'),intro=$('#intro'),sound=$('audio')
 function add(parent,tag,text,cls){
   const el=document.createElement(tag)
@@ -24,29 +24,40 @@ modal.onclick=e=>{if(e.target===modal){
   const b=modal.getBoundingClientRect()
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()
 }}
-function showMember({name,role,bio,events=[]},avatar){
+function showMember({name,role,bio,events=[],projects=[],awards=[]},avatar){
   show(name)
   const heading=article.querySelector('h3')
   heading.className='member-heading'
   heading.prepend(avatar.cloneNode(true))
   add(heading,'span',role,'role').dataset.role=role.toLowerCase()
   if(bio)add(article,'p',bio)
+  for(const [title,items] of [['Projects',projects],['Awards',awards]]){
+    if(!items.length)continue
+    add(article,'h4',title)
+    const list=add(article,'ul')
+    for(const item of items)add(list,'li',item)
+  }
+  if(!events.length)return
   const table=add(article,'table',null,'scores')
   const header=table.createTHead().insertRow()
   add(header,'th','#').scope='col'
   add(header,'th','Events joined ('+events.length+')').scope='col'
   add(header,'th','Points').scope='col'
   const body=table.createTBody()
-  if(!events.length)add(body.insertRow(),'td','No events recorded yet.').colSpan=3
+  const hasPoints=events.some(e=>Number.isFinite(e.points))
+  if(!hasPoints)header.lastChild.remove()
   let total=0
   for(const event of events){
     const row=body.insertRow()
-    add(row,'td',event.place?'#'+event.place:'—')
-    add(row,'th',event.name).scope='row'
+    add(row,'td',event.place?(event.internal?'Org #':'#')+event.place:'—').title=event.internal?'Rank among scoring members':'Individual placement'
+    const cell=add(row,'th',event.name)
+    cell.scope='row'
+    add(cell,'small',[event.category,event.outcome,event.role,event.contribution,event.award].filter(Boolean).join(' · '))
     const scored=Number.isFinite(event.points)
-    add(row,'td',scored?event.points.toLocaleString('en-US'):'—')
+    if(hasPoints)add(row,'td',scored?event.points.toLocaleString('en-US'):'—')
     if(scored)total+=event.points
   }
+  if(!hasPoints)return
   const summary=table.createTFoot().insertRow()
   const label=add(summary,'th','Total points')
   label.scope='row'
@@ -163,38 +174,102 @@ function enableScramble(mode){
   for(const type of ['scroll','resize','pointerdown','keydown','blur'])window.addEventListener(type,clear,true)
 }
 function eventScores(data){
-  const sums=new Map()
-  for(const member of data.team.members){
-    for(const event of member.events||[]){
-      if(Number.isFinite(event.points))sums.set(event.name,(sums.get(event.name)||0)+event.points)
-    }
-  }
   return data.achievements.results.map(event=>{
-    const points=Number.isFinite(event.points)?event.points:sums.get(event.name+' '+event.year)
-    return {...event,score:points?.toLocaleString('en-US')??'—'}
+    const participants=[]
+    for(const member of data.team.members){
+      const entry=member.events?.find(e=>e.name===event.name+' '+event.year)
+      if(entry)participants.push({...entry,name:member.name})
+    }
+    const scores=participants.map(p=>p.points).filter(Number.isFinite)
+    const points=Number.isFinite(event.points)?event.points:scores.length?scores.reduce((a,b)=>a+b):null
+    return {...event,participants,category:event.category||'CTF',
+      rank:event.place?'#'+event.place:event.result||'—',score:points?.toLocaleString('en-US')}
   })
 }
+function resource(parent,label,url){
+  if(typeof url!=='string'||!url.trim())return
+  if(!URL.canParse(url,location.href))return
+  const target=new URL(url,location.href)
+  if(target.protocol!=='https:'&&target.origin!==location.origin)return
+  const a=link(parent,label+' ↗',target.href)
+  a.rel='noopener noreferrer'
+  a.target='_blank'
+  return a
+}
+function showEvent(event){
+  show(event.name+' '+event.year,[event.category,event.rank,event.place&&event.result].filter(Boolean).join(' · '))
+  if(event.description)add(article,'p',event.description)
+  if(event.prize)add(article,'strong','Prize: '+event.prize)
+  if(event.participants.length){
+    const table=add(article,'table',null,'scores')
+    const header=table.createTHead().insertRow()
+    const scored=event.participants.some(m=>Number.isFinite(m.points))
+    add(header,'th','Participants').scope='col'
+    if(scored)add(header,'th','Points').scope='col'
+    const body=table.createTBody()
+    for(const member of event.participants){
+      const row=body.insertRow()
+      const cell=add(row,'th',member.name)
+      cell.scope='row'
+      add(cell,'small',[member.role,member.contribution,member.award].filter(Boolean).join(' · '))
+      if(scored)add(row,'td',Number.isFinite(member.points)?member.points.toLocaleString('en-US'):'—')
+    }
+  }else add(article,'p','No participants listed yet.')
+  if(event.score)add(article,'p','Team points: '+event.score)
+  const files=add(article,'div',null,'resources')
+  resource(files,'Event website',event.url)
+  for(const [i,url] of (event.certificates||[]).entries())resource(files,'Certificate '+(i+1),url)
+  for(const [i,url] of (event.photos||[]).entries()){
+    const a=resource(files,'Photo '+(i+1),url)
+    if(!a||a.origin!==location.origin)continue
+    a.textContent=''
+    const image=add(a,'img')
+    image.alt=event.name+' photo '+(i+1)
+    image.loading='lazy'
+    image.src=a.href
+  }
+}
 function renderResults(container,data){
-  container.className='standings'
-  const table=add(container,'table')
-  table.setAttribute('aria-label',data.achievements.title)
+  const {title,columns,filters}=data.achievements
+  const events=eventScores(data)
+  const controls=add(container,'div',null,'event-filters')
+  const table=add(add(container,'div',null,'standings'),'table')
+  table.setAttribute('aria-label',title)
   const titles=table.createTHead().insertRow()
-  for(const label of data.achievements.columns)add(titles,'th',label).scope='col'
+  for(const label of columns)add(titles,'th',label).scope='col'
   const body=table.createTBody()
-  for(const event of eventScores(data)){
-    const row=body.insertRow()
-    const rank=add(row.insertCell(),'strong','#'+event.place)
-    rank.dataset.place=event.place
-    const name=add(row,'th')
-    name.scope='row'
-    if(/^https:\/\//i.test(event.url)&&URL.canParse(event.url)){
-      const a=add(name,'a',event.name+' ↗')
-      a.href=event.url
-      a.rel='noreferrer'
-      a.target='_blank'
-    }else name.textContent=event.name
-    add(row,'td',event.year)
-    add(row,'td',event.score)
+  const empty=add(container,'p','No events recorded in this category yet.')
+  function select(category){
+    for(const item of controls.children)item.setAttribute('aria-pressed',String(item.textContent===category))
+    body.replaceChildren()
+    for(const event of events){
+      const group=filters.slice(1,-1).includes(event.category)?event.category:filters.at(-1)
+      if(category!==filters[0]&&category!==group)continue
+      const row=body.insertRow()
+      const rank=add(row.insertCell(),'strong',event.rank)
+      rank.dataset.place=event.place
+      const name=add(row,'th')
+      name.scope='row'
+      add(name,'button',event.name+' ↗')
+      row.onclick=()=>showEvent(event)
+      add(row,'td',event.category)
+      add(row,'td',event.year)
+    }
+    empty.hidden=!!body.rows.length
+  }
+  for(const category of filters)add(controls,'button',category).onclick=()=>select(category)
+  select(filters[0])
+}
+function renderProjects(section,d){
+  add(section,'p',d.text)
+  const list=add(section,'div',null,'project-list')
+  for(const project of d.items){
+    const card=add(list,'div',null,'post')
+    add(card,'strong',project.category)
+    add(card,'h3',project.name)
+    add(card,'p',project.description)
+    if(project.members?.length)add(card,'p',project.members.join(' · '))
+    resource(card,project.linkLabel||'View project',project.url)
   }
 }
 function recruitment(section,d){
@@ -245,7 +320,7 @@ function buildFooter(data){
     add(col,'h3',label)
     return col
   })
-  ids.slice(1).forEach((id,i)=>link(i<3?quick:community,data.nav[i+1],'#'+id))
+  ids.slice(1).forEach((id,i)=>link(i<5?quick:community,data.nav[i+1],'#'+id))
   for(const a of document.querySelectorAll('.networks a'))social.append(a.cloneNode(true))
   if(data.contact.email)link(social,data.contact.email,'mailto:'+data.contact.email)
   for(const [title,body] of Object.entries(data.legal))add(legal,'button',title).onclick=()=>show(title,body)
@@ -253,9 +328,37 @@ function buildFooter(data){
   add(bottom,'span','© '+new Date().getFullYear()+' '+data.name+'. '+data.footer.rights)
   add(bottom,'b','STATUS='+data.status)
 }
-function build(data){
+function postMeta(parent,post){
+  const meta=add(parent,'span',null,'post-meta')
+  add(meta,'strong',post.category)
+  add(meta,'time',post.date)
+  add(meta,'span',post.author)
+}
+function renderBlog(section,blog){
+  add(section,'p',blog.text)
+  if(!blog.posts.length)return add(section,'p',blog.empty)
+  const list=add(section,'div',null,'posts')
+  const more=add(section,'button',blog.more,'more-posts')
+  let index=0
+  function next(){
+    for(const post of blog.posts.slice(index,index+5)){
+      const card=add(list,'a',null,'post')
+      card.href='#blog/'+post.slug
+      postMeta(card,post)
+      add(card,'h3',post.title)
+      add(card,'p',post.summary)
+      index++
+    }
+    more.hidden=index===blog.posts.length
+  }
+  more.onclick=next
+  next()
+}
+function build([data,blog]){
+  data.blog=blog
+  data.nav.splice(ids.indexOf('blog'),0,blog.title)
   enableScramble(data.hoverEffect)
-  document.title=data.name+' — '+data.tagline
+  document.title=data.pageTitle||data.name
   $('.brand span').textContent=data.name
   const words=data.name.split(' '),end=words.pop()
   $('h1').textContent=words.join(' ')+' '
@@ -276,12 +379,28 @@ function build(data){
     const d=data[id],title=add(section,'h2')
     add(title,'span','// ').setAttribute('aria-hidden','true')
     title.append(d.title)
+    if(id==='projects'){
+      renderProjects(section,d)
+      return a
+    }
+    if(id==='blog'){
+      renderBlog(section,d)
+      return a
+    }
     if(id==='join'||id==='contact'){
       if(id==='join')recruitment(section,d)
       else contactPanel(section,d)
       return a
     }
     add(section,'p',d.text)
+    if(d.mission){
+      const goals=add(section,'div',null,'panels goals')
+      for(const [label,text] of Object.entries(d.mission)){
+        const box=add(goals,'div',null,'card')
+        add(box,'strong',label)
+        add(box,'p',text)
+      }
+    }
     if(d.disciplines)add(section,'h3',d.disciplineTitle,'discipline-title')
     const grid=add(section,'div',null,d.disciplines?'disciplines':'grid')
     d.disciplines?.forEach(({icon,name,description})=>{
@@ -296,11 +415,17 @@ function build(data){
     d.members?.forEach(member=>{
       const events=(member.events||[]).map(event=>{
         const ahead=d.members.filter(m=>m.events?.some(e=>e.name===event.name&&e.points>event.points))
-        return {...event,place:event.place??(Number.isFinite(event.points)?ahead.length+1:null)}
+        const match=data.achievements.results.find(r=>r.name+' '+r.year===event.name)
+        const outcome=match?.place?'Team #'+match.place:match?.result
+        return {category:match?.category||'CTF',outcome,...event,internal:event.place==null&&Number.isFinite(event.points),place:event.place??(Number.isFinite(event.points)?ahead.length+1:null)}
       })
-      addMember(grid,{...member,events},data.about.disciplines)
+      const projects=data.projects.items.filter(p=>p.members?.includes(member.name)).map(p=>p.name)
+      addMember(grid,{...member,events,projects},data.about.disciplines)
     })
-    if(id==='achievements')renderResults(grid,data)
+    if(id==='achievements'){
+      grid.className='results'
+      renderResults(grid,data)
+    }
     return a
   })
   buildFooter(data)
@@ -312,10 +437,24 @@ function build(data){
   addEventListener('scroll',active,{passive:true})
   active()
   function route(){
-    modal.close()
     const id=location.hash.slice(1)
+    if(id.startsWith('blog/')){
+      const post=blog.posts.find(p=>'blog/'+p.slug===id)
+      $('#blog').scrollIntoView({behavior:'instant'})
+      if(post){
+        show(post.title,post.body)
+        postMeta(article,post)
+        article.prepend(article.lastElementChild)
+        return
+      }
+      history.replaceState(null,'','#blog')
+    }
+    modal.close()
     if(ids.includes(id))$('#'+id).scrollIntoView()
   }
+  modal.addEventListener('close',()=>{
+    if(!modal.open&&location.hash.startsWith('#blog/'))history.replaceState(null,'','#blog')
+  })
   function reveal(){
     document.body.classList.remove('waiting')
     addEventListener('hashchange',route)
@@ -345,8 +484,10 @@ function build(data){
         const d=data[cmd]
         const topics=(d.disciplines||[]).map(item=>item.name+' — '+item.description)
         const roster=(d.members||[]).map(m=>[m.name,m.role,...(m.skills||[])].join(' — '))
-        const results=cmd==='achievements'?eventScores(data).map(r=>'#'+r.place+' '+r.name+' '+r.year+' · '+r.score+' pts'):[]
+        const results=cmd==='achievements'?eventScores(data).map(r=>r.rank+' '+r.name+' '+r.year+' · '+r.category+(r.score?' · '+r.score+' pts':'')):[]
         const needs=(d.skills||[]).map(pair=>pair.join(' — '))
+        if(cmd==='projects')topics.push(...d.items.map(p=>p.name+' — '+p.description))
+        if(cmd==='blog')topics.push(...blog.posts.map(p=>p.date+' · '+p.title+' #blog/'+p.slug))
         reply=[d.title,d.text,...topics,...needs,...(d.benefits||[]),...roster,...results,d.email].filter(Boolean).join('\n')
       }
       log.textContent=(log.textContent+'\n'+data.prompt+' '+cmd+'\n'+reply).slice(-8000)
@@ -406,7 +547,18 @@ function build(data){
   $('#intro button').onclick=()=>finish()
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.hidden)finish()})
 }
-fetch('site.json',{cache:'no-cache'}).then(r=>r.json()).then(build).catch(error=>{
+async function loadBlog(){
+  try{
+    const blog=await fetch('blog.json',{cache:'no-cache'}).then(r=>r.json())
+    blog.posts=blog.posts.filter(p=>p?.published!==false&&p?.title&&p.body&&typeof p.slug==='string'&&/^[a-z0-9-]+$/.test(p.slug))
+      .sort((a,b)=>String(b.date).localeCompare(String(a.date)))
+    return blog
+  }catch(error){
+    console.error(error)
+    return {title:'Blog',text:'',posts:[],empty:'Unable to load blog.json.'}
+  }
+}
+Promise.all([fetch('site.json',{cache:'no-cache'}).then(r=>r.json()),loadBlog()]).then(build).catch(error=>{
   document.body.classList.remove('waiting')
   $('.prompt span').textContent='Unable to load site.json. Check the JSON and local server.'
   console.error(error)

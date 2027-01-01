@@ -166,6 +166,17 @@ main section#achievements{max-width:1280px;overflow-wrap:anywhere}
  .standings strong{padding:3px 5px}
  .standings tr>:last-child{padding-right:10px}
 }
+main section#blog{max-width:1080px;text-align:center}
+#blog>p{margin:12px auto 36px}
+.posts{display:grid;gap:16px;text-align:left}
+.post{position:relative;padding:clamp(18px,3vw,32px);background:#130d21ed;border:1px solid #513370;border-radius:10px;overflow-wrap:anywhere}
+.post:is(:hover,:focus-visible){border-color:var(--purple);background:#201331}
+.post:after{content:'↗';position:absolute;right:22px;top:20px;font-size:24px;color:var(--purple)}
+.post-meta{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;padding-right:35px;color:#cbbbdc;font-size:13px;margin-bottom:14px}
+.post-meta strong{border:1px solid #7243ad;border-radius:20px;background:#321a50;padding:2px 10px}
+.post p{margin:6px 0 0;font:15px/1.55 system-ui,sans-serif}
+.more-posts{margin-top:22px;color:var(--purple);padding:10px 18px;border:1px solid var(--edge);border-radius:6px}
+article:has(.post-meta) p{font:16px/1.7 system-ui,sans-serif;white-space:pre-line;margin-bottom:0}
 main section#join,main section#contact{text-align:center;max-width:1280px}
 #join p{max-width:68ch;margin:16px auto 58px}
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
@@ -235,3 +246,43 @@ h1{font-size:16.5vw}
 dialog{padding:30px 18px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+.standings tbody tr{cursor:pointer}
+.standings tbody button{text-align:left}
+.standings tbody small{display:block;color:var(--purple);margin-top:5px;font-weight:normal}
+.event-filters:not(:empty){display:flex;flex-wrap:wrap;gap:8px;padding:14px}
+.event-filters button{border:1px solid #503273;border-radius:20px;padding:6px 14px}
+.event-filters [aria-pressed=true]{background:var(--purple);color:#100b1b}
+nav{gap:clamp(12px,1.5vw,26px);white-space:nowrap}
+.goals{max-width:940px;margin:36px auto}
+.goals p{margin:10px 0 0;font:16px/1.6 system-ui,sans-serif}
+.results{max-width:990px;margin:auto}
+.event-filters:not(:empty){justify-content:center;padding:0 0 24px}
+.event-filters button{background:#120b20e8;font-size:14px}
+.event-filters button[aria-pressed=true]{background:var(--purple);color:#100b1b}
+#achievements .standings tr>:nth-child(3){width:25%}
+#achievements .standings tr>:last-child{width:15%}
+#achievements .standings tr>:first-child{width:18%}
+#achievements .standings strong{max-width:100%}
+#achievements .standings [data-place="1"]:before{content:'🥇 '}
+#achievements .standings [data-place="2"]:before{content:'🥈 '}
+#achievements .standings [data-place="3"]:before{content:'🥉 '}
+#achievements .results>p{margin:0;padding:24px}
+#projects>p{text-align:center;margin-inline:auto}
+.project-list{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr))}
+.project-list h3{margin:14px 0 8px}
+.project-list .post:after{display:none}
+.project-list .link,.resources a{display:inline-block;color:var(--purple);margin-top:16px}
+.resources{display:flex;gap:12px;flex-wrap:wrap}
+.resources img{width:150px;max-width:100%;border-radius:8px}
+.scores small{display:block;color:#c8afd9;white-space:normal}
+.scores tr>th:only-child{text-align:left;white-space:normal}
+article h4{margin-top:18px;color:var(--purple)}
+article ul{padding-left:20px;margin:8px 0 18px}
+@media(max-width:600px){
+ .event-filters:not(:empty){gap:6px}
+ .event-filters button{padding:6px 10px;font-size:12px}
+ #achievements .standings :is(td,th){padding:12px 4px}
+ #achievements .standings thead{font-size:10px}
+ #achievements .standings strong{padding:3px}
+}
