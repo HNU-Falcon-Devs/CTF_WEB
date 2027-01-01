@@ -71,7 +71,6 @@ Copy a profile inside `team.members` in [public/site.json](public/site.json). Se
   ],
   "photo": "avatars/kestrel.svg",
   "role": "Captain",
-  "skills": ["Web Exploitation", "OSINT"],
   "bio": "I build web challenges and coordinate our competition weekends.",
   "socials": {
     "GitHub": "https://github.com/YOUR_HANDLE",

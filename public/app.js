@@ -37,7 +37,10 @@ function showMember({name,role,bio,events=[],projects=[],awards=[]},avatar){
     const list=add(article,'ul')
     for(const item of items)add(list,'li',item)
   }
-  if(!events.length)return
+  if(!events.length){
+    if(!projects.length&&!awards.length)add(article,'p','No achievements recorded yet.')
+    return
+  }
   const table=add(article,'table',null,'scores')
   const header=table.createTHead().insertRow()
   add(header,'th','#').scope='col'
@@ -64,8 +67,8 @@ function showMember({name,role,bio,events=[],projects=[],awards=[]},avatar){
   label.colSpan=2
   add(summary,'td',total.toLocaleString('en-US'))
 }
-function addMember(grid,member,disciplines){
-  const {name,role,photo,skills=[],socials={}}=member
+function addMember(grid,member){
+  const {name,role,photo,socials={}}=member
   const card=add(grid,'div',null,'member')
   const profile=add(card,'button',null,'profile')
   const avatar=add(profile,'span',name.slice(0,2).toUpperCase(),'avatar')
@@ -83,13 +86,6 @@ function addMember(grid,member,disciplines){
   profile.onclick=()=>showMember(member,avatar)
   const badge=add(card,'span',role,'role')
   badge.dataset.role=role.toLowerCase()
-  const tags=add(card,'div',null,'specialties')
-  skills.forEach((skill,index)=>{
-    const tag=add(tags,'span')
-    const discipline=disciplines.find(d=>d.name===skill)
-    if(discipline)add(tag,'i',null,'pixel-icon').dataset.icon=discipline.icon
-    tag.append((index===0?'★ ':'')+skill)
-  })
   const links=add(card,'div',null,'socials')
   for(const [label,url] of Object.entries(socials)){
     if(!/^https:\/\//i.test(url)||!URL.canParse(url))continue
@@ -105,7 +101,7 @@ function enableScramble(mode){
   if(mode==='off'||!CSS.highlights||!window.Highlight)return
   const alphabet=mode==='hex'?'0123456789ABCDEF':'01'
   const measure=document.createElement('canvas').getContext('2d')
-  const targets='a,button,h1,h2,h3,h4,p,.prompt,.card,.role,.specialties>span,.row>*,.discipline div>span,.perk div,.copyright span,th,td'
+  const targets='a,button,h1,h2,h3,h4,p,.prompt,.card,.role,.row>*,.discipline div>span,.perk div,.copyright span,th,td'
   const layer=document.createElement('div')
   layer.className='cipher'
   layer.setAttribute('aria-hidden','true')
@@ -416,11 +412,11 @@ function build([data,blog]){
       const events=(member.events||[]).map(event=>{
         const ahead=d.members.filter(m=>m.events?.some(e=>e.name===event.name&&e.points>event.points))
         const match=data.achievements.results.find(r=>r.name+' '+r.year===event.name)
-        const outcome=match?.place?'Team #'+match.place:match?.result
+        const outcome=match?.result||(match?.place?'Team #'+match.place:'')
         return {category:match?.category||'CTF',outcome,...event,internal:event.place==null&&Number.isFinite(event.points),place:event.place??(Number.isFinite(event.points)?ahead.length+1:null)}
       })
       const projects=data.projects.items.filter(p=>p.members?.includes(member.name)).map(p=>p.name)
-      addMember(grid,{...member,events,projects},data.about.disciplines)
+      addMember(grid,{...member,events,projects})
     })
     if(id==='achievements'){
       grid.className='results'
@@ -483,7 +479,7 @@ function build([data,blog]){
       if(ids.includes(cmd)){
         const d=data[cmd]
         const topics=(d.disciplines||[]).map(item=>item.name+' — '+item.description)
-        const roster=(d.members||[]).map(m=>[m.name,m.role,...(m.skills||[])].join(' — '))
+        const roster=(d.members||[]).map(m=>[m.name,m.role].join(' — '))
         const results=cmd==='achievements'?eventScores(data).map(r=>r.rank+' '+r.name+' '+r.year+' · '+r.category+(r.score?' · '+r.score+' pts':'')):[]
         const needs=(d.skills||[]).map(pair=>pair.join(' — '))
         if(cmd==='projects')topics.push(...d.items.map(p=>p.name+' — '+p.description))

@@ -82,6 +82,21 @@
     "text": "Select a member to explore their projects, awards and competition history.",
     "members": [
       {
+        "name": "aki",
+        "role": "Leader",
+        "events": [
+          {
+            "name": "DICT Hackathon 2024",
+            "place": 1
+          }
+        ],
+        "socials": {
+          "GitHub": "https://github.com/exzestentialcrisis"
+        },
+        "bio": "I lead Falcon Devs and love the rush of turning a hackathon idea into a working demo.",
+        "photo": "avatars/crown.svg"
+      },
+      {
         "name": "Jailoy",
         "events": [
           {
@@ -111,10 +126,6 @@
         ],
         "photo": "avatars/kestrel.svg",
         "role": "Member",
-        "skills": [
-          "Web Exploitation",
-          "OSINT"
-        ],
         "bio": "I build web challenges and coordinate our competition weekends.",
         "socials": {
           "GitHub": "https://github.com/Jaiiloy"
@@ -129,10 +140,6 @@
         ],
         "photo": "avatars/vega.svg",
         "role": "Member",
-        "skills": [
-          "Reverse Engineering",
-          "Pwn"
-        ],
         "bio": "I work on binary puzzles and write up our solutions.",
         "socials": {
           "GitHub": "https://github.com/Syris-EkzD"
@@ -142,17 +149,17 @@
         "name": "sudo",
         "events": [
           {
+            "name": "Startup Weekend Bohol 2025",
+            "place": 1
+          },
+          {
             "name": "Hack4Gov5 2026",
             "points": 200
           }
         ],
-        "photo": "avatars/nova.svg",
+        "photo": "avatars/rocket.svg",
         "role": "Member",
-        "skills": [
-          "OSINT",
-          "Digital Forensics"
-        ],
-        "bio": "I look for location clues in challenge photos and maps.",
+        "bio": "I enjoy testing startup ideas and finding a clear way to pitch them.",
         "socials": {
           "GitHub": "https://github.com/Ryel-Del"
         }
@@ -166,11 +173,7 @@
         ],
         "photo": "avatars/nova.svg",
         "role": "Member",
-        "skills": [
-          "OSINT",
-          "Digital Forensics"
-        ],
-        "bio": "I look for location clues in challenge photos and maps.",
+        "bio": "I look for location clues in photos and maps.",
         "socials": {
           "GitHub": "https://github.com/Al-Ces123"
         }
@@ -183,13 +186,9 @@
             "points": 900
           }
         ],
-        "photo": "avatars/nova.svg",
+        "photo": "avatars/rune.svg",
         "role": "Member",
-        "skills": [
-          "OSINT",
-          "Digital Forensics"
-        ],
-        "bio": "I look for location clues in challenge photos and maps.",
+        "bio": "I like making small tools that save the team a few clicks.",
         "socials": {
           "GitHub": "https://github.com/itsMarchus"
         }
@@ -197,13 +196,9 @@
       {
         "name": "Crispy",
         "events": [],
-        "photo": "avatars/nova.svg",
+        "photo": "avatars/flame.svg",
         "role": "Member",
-        "skills": [
-          "OSINT",
-          "Digital Forensics"
-        ],
-        "bio": "I look for location clues in challenge photos and maps.",
+        "bio": "Give me a prototype and I’ll try the edge cases.",
         "socials": {
           "GitHub": "https://github.com/Haerin30"
         }
@@ -211,13 +206,9 @@
       {
         "name": "Emzi",
         "events": [],
-        "photo": "avatars/nova.svg",
+        "photo": "avatars/bloom.svg",
         "role": "Member",
-        "skills": [
-          "OSINT",
-          "Digital Forensics"
-        ],
-        "bio": "I look for location clues in challenge photos and maps.",
+        "bio": "I sketch interfaces and think about how a first-time visitor would use them.",
         "socials": {
           "GitHub": "https://github.com/mjMelicor"
         }
@@ -230,13 +221,9 @@
             "points": 2400
           }
         ],
-        "photo": "avatars/nova.svg",
+        "photo": "avatars/echo.svg",
         "role": "Member",
-        "skills": [
-          "OSINT",
-          "Digital Forensics"
-        ],
-        "bio": "I look for location clues in challenge photos and maps.",
+        "bio": "I like pairing up with teammates and sharing useful resources.",
         "socials": {
           "GitHub": "https://github.com/Cooomunity"
         }
@@ -249,16 +236,32 @@
             "points": 100
           }
         ],
-        "photo": "avatars/nova.svg",
+        "photo": "avatars/knight.svg",
         "role": "Member",
-        "skills": [
-          "OSINT",
-          "Digital Forensics"
-        ],
-        "bio": "I look for location clues in challenge photos and maps.",
+        "bio": "I enjoy strategy games and breaking big problems into smaller moves.",
         "socials": {
           "GitHub": "https://github.com/ralphsymone08"
         }
+      },
+      {
+        "name": "Seishikun9",
+        "role": "Member",
+        "events": [],
+        "socials": {
+          "GitHub": "https://github.com/SeishiKun9"
+        },
+        "bio": "I’m here to learn how to build apps with a team.",
+        "photo": "avatars/bot.svg"
+      },
+      {
+        "name": "senatsop",
+        "role": "Member",
+        "events": [],
+        "socials": {
+          "GitHub": "https://github.com/senatsop"
+        },
+        "bio": "I want to explore new technologies and find a project to call my own.",
+        "photo": "avatars/comet.svg"
       }
     ]
   },
@@ -272,6 +275,20 @@
       "Year"
     ],
     "results": [
+      {
+        "name": "DICT Hackathon",
+        "year": 2024,
+        "category": "Hackathon",
+        "place": 1,
+        "result": "Champion"
+      },
+      {
+        "name": "Startup Weekend Bohol",
+        "year": 2025,
+        "category": "Startup",
+        "place": 1,
+        "result": "Champion"
+      },
       {
         "place": 8,
         "name": "Hack4Gov5",
