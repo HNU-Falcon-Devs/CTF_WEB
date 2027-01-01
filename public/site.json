@@ -141,10 +141,6 @@
             "points": 3300
           },
           {
-            "name": "TUCTF 2026",
-            "points": 100
-          },
-          {
             "name": "Hack.LU 2024",
             "points": 4300
           },
@@ -331,14 +327,6 @@
       {
         "place": 31,
         "name": "Raijin CTF",
-        "year": 2026,
-        "points": null,
-        "url": "",
-        "category": "CTF"
-      },
-      {
-        "place": 97,
-        "name": "TUCTF",
         "year": 2026,
         "points": null,
         "url": "",
