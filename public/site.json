@@ -97,6 +97,39 @@
         "photo": "avatars/crown.svg"
       },
       {
+        "name": "sudo",
+        "events": [
+          {
+            "name": "Startup Weekend Bohol 2025",
+            "place": 1
+          },
+          {
+            "name": "Hack4Gov5 2026",
+            "points": 200
+          }
+        ],
+        "photo": "avatars/rocket.svg",
+        "role": "Member",
+        "bio": "I enjoy testing startup ideas and finding a clear way to pitch them.",
+        "socials": {
+          "GitHub": "https://github.com/Ryel-Del"
+        }
+      },
+      {
+        "name": "Ekzd",
+        "events": [
+          {
+            "name": "Hack4Gov5 2026"
+          }
+        ],
+        "photo": "avatars/vega.svg",
+        "role": "Member",
+        "bio": "I work on binary puzzles and write up our solutions.",
+        "socials": {
+          "GitHub": "https://github.com/Syris-EkzD"
+        }
+      },
+      {
         "name": "Jailoy",
         "events": [
           {
@@ -129,39 +162,6 @@
         "bio": "I build web challenges and coordinate our competition weekends.",
         "socials": {
           "GitHub": "https://github.com/Jaiiloy"
-        }
-      },
-      {
-        "name": "Ekzd",
-        "events": [
-          {
-            "name": "Hack4Gov5 2026"
-          }
-        ],
-        "photo": "avatars/vega.svg",
-        "role": "Member",
-        "bio": "I work on binary puzzles and write up our solutions.",
-        "socials": {
-          "GitHub": "https://github.com/Syris-EkzD"
-        }
-      },
-      {
-        "name": "sudo",
-        "events": [
-          {
-            "name": "Startup Weekend Bohol 2025",
-            "place": 1
-          },
-          {
-            "name": "Hack4Gov5 2026",
-            "points": 200
-          }
-        ],
-        "photo": "avatars/rocket.svg",
-        "role": "Member",
-        "bio": "I enjoy testing startup ideas and finding a clear way to pitch them.",
-        "socials": {
-          "GitHub": "https://github.com/Ryel-Del"
         }
       },
       {
