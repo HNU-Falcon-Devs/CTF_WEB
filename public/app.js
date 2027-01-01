@@ -170,7 +170,10 @@ function enableScramble(mode){
   for(const type of ['scroll','resize','pointerdown','keydown','blur'])window.addEventListener(type,clear,true)
 }
 function eventScores(data){
-  return [...data.achievements.results].sort((a,b)=>b.year-a.year).map(event=>{
+  const placement=event=>event.place>0?Number(event.place):Infinity
+  const results=[...data.achievements.results]
+  results.sort((a,b)=>placement(a)-placement(b)||b.year-a.year)
+  return results.map(event=>{
     const participants=[]
     for(const member of data.team.members){
       const entry=member.events?.find(e=>e.name===event.name+' '+event.year)

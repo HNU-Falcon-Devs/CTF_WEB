@@ -186,7 +186,12 @@
       },
       {
         "name": "Crispy",
-        "events": [],
+        "events": [
+          {
+            "name": "Startup Weekend Bohol Women Edition 2026",
+            "place": 3
+          }
+        ],
         "photo": "avatars/flame.svg",
         "role": "Member",
         "bio": "Give me a prototype and I’ll try the edge cases.",
@@ -280,6 +285,13 @@
       "Year"
     ],
     "results": [
+      {
+        "name": "Startup Weekend Bohol Women Edition",
+        "year": 2026,
+        "category": "Startup",
+        "place": 3,
+        "result": "3rd Place"
+      },
       {
         "name": "30th Philippine Statistics Quiz",
         "year": 2026,
