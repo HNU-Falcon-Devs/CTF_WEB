@@ -324,33 +324,16 @@ function buildFooter(data){
   add(bottom,'span','© '+new Date().getFullYear()+' '+data.name+'. '+data.footer.rights)
   add(bottom,'b','STATUS='+data.status)
 }
-function postMeta(parent,post){
-  const meta=add(parent,'span',null,'post-meta')
-  add(meta,'strong',post.category)
-  add(meta,'time',post.date)
-  add(meta,'span',post.author)
-}
 function renderBlog(section,blog){
-
   if(!blog.posts.length)return add(section,'p',blog.empty)
   const list=add(section,'div',null,'posts')
-  const more=add(section,'button',blog.more,'more-posts')
-  let index=0
-  function next(){
-    for(const post of blog.posts.slice(index,index+6)){
-      const card=add(list,'a',null,'photo-card')
-      card.href='#blog/'+post.slug
-      const image=add(card,'img')
-      image.alt=post.alt||post.title
-      image.loading='lazy'
-      image.decoding='async'
-      image.src=post.image
-      index++
-    }
-    more.hidden=index===blog.posts.length
+  for(const post of blog.posts){
+    const image=add(list,'img')
+    image.alt=post.alt||post.title||''
+    image.loading='lazy'
+    image.decoding='async'
+    image.src=post.image
   }
-  more.onclick=next
-  next()
 }
 function build([data,blog]){
   data.blog=blog
@@ -436,31 +419,9 @@ function build([data,blog]){
   active()
   function route(){
     const id=location.hash.slice(1)
-    if(id.startsWith('blog/')){
-      const post=blog.posts.find(p=>'blog/'+p.slug===id)
-      $('#blog').scrollIntoView({behavior:'instant'})
-      if(post){
-        article.replaceChildren()
-        const image=add(article,'img',null,'blog-image')
-        image.alt=post.alt||post.title
-        image.src=post.image
-        if(post.body){
-          postMeta(article,post)
-          add(article,'h3',post.title)
-          add(article,'p',post.body)
-        }
-        modal.showModal()
-        modal.scrollTop=0
-        return
-      }
-      history.replaceState(null,'','#blog')
-    }
     modal.close()
     if(ids.includes(id))$('#'+id).scrollIntoView()
   }
-  modal.addEventListener('close',()=>{
-    if(!modal.open&&location.hash.startsWith('#blog/'))history.replaceState(null,'','#blog')
-  })
   function reveal(){
     document.body.classList.remove('waiting')
     addEventListener('hashchange',route)
@@ -493,7 +454,7 @@ function build([data,blog]){
         const results=cmd==='achievements'?eventScores(data).map(r=>r.rank+' '+r.name+' '+r.year+' · '+r.category+(r.score?' · '+r.score+' pts':'')):[]
         const needs=(d.skills||[]).map(pair=>pair.join(' — '))
         if(cmd==='projects')topics.push(...d.items.map(p=>p.name+' — '+p.description))
-        if(cmd==='blog')topics.push(...blog.posts.map(p=>p.date+' · '+p.title+' #blog/'+p.slug))
+        if(cmd==='blog')topics.push(...blog.posts.map(p=>p.alt||p.title))
         reply=[d.title,d.text,...topics,...needs,...(d.benefits||[]),...roster,...results,d.email].filter(Boolean).join('\n')
       }
       log.textContent=(log.textContent+'\n'+data.prompt+' '+cmd+'\n'+reply).slice(-8000)
@@ -556,8 +517,7 @@ function build([data,blog]){
 async function loadBlog(){
   try{
     const blog=await fetch('blog.json',{cache:'no-cache'}).then(r=>r.json())
-    blog.posts=blog.posts.filter(p=>p?.published!==false&&p?.title&&p.image&&typeof p.slug==='string'&&/^[a-z0-9-]+$/.test(p.slug))
-      .sort((a,b)=>String(b.date).localeCompare(String(a.date)))
+    blog.posts=Object.values(blog.images??blog.posts??[]).filter(p=>p?.published!==false&&p?.image)
     return blog
   }catch(error){
     console.error(error)

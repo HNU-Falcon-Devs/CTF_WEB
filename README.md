@@ -23,15 +23,18 @@ python -m http.server 8017 --bind 127.0.0.1 --directory public
 
 Open [localhost on port 8017](http://127.0.0.1:8017/). Use the server because opening `index.html` directly can prevent the browser from loading the JSON file. Press Ctrl+C to stop the server.
 
-## Publish a blog post
+## Update the Blog gallery
 
-Add an image to `public/blog/` and an entry to `posts` in [public/blog.json](public/blog.json). The gallery shows six thumbnails at a time, newest first. Tap a thumbnail for the full image. An optional plain-text `body` displays below the full image. Use a unique lowercase slug with letters, digits and hyphens.
+In [public/blog.json](public/blog.json), find `img1` through `img10` under `images`. To swap the first picture, put `img1.jpg` in `public/blog/` and edit the matching entry:
 
 ```json
-{"slug":"team-day","title":"Team day","date":"2026-09-21","image":"blog/team-day.webp","alt":"The team at the campus showcase"}
+"img1": {
+  "image": "blog/img1.jpg",
+  "alt": "The team at the campus showcase"
+}
 ```
 
-Set `published` to `false` to hide a post from the site. The JSON is public, so keep private drafts elsewhere. Commit the file to your deployment branch to publish. Share a post with `/#blog/your-slug`. The Blog navigation label comes from the blog title.
+Use the actual filename and extension. Replacing an existing file with the same name and format keeps its path unchanged. Entries appear in file order. Add `img11` to extend the gallery or set `published` to `false` inside an entry to hide it. The mosaic repeats every ten pictures. Use landscape images for slots 1, 7 and 10 and a portrait for slot 9. Move an image to another frame by swapping its path and alt text.
 
 ## Update the site
 

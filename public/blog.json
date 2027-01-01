@@ -1,20 +1,46 @@
 {
   "title": "Blog",
-  "text": "Team updates, competition notes and project stories.",
-  "more": "Show more posts",
   "empty": "No posts yet.",
-  "posts": [
-    {
-      "slug": "welcome-to-falcon-devs",
-      "title": "Welcome to the Falcon Devs blog",
-      "image": "blog/falcon.svg",
-      "alt": "A falcon soaring over violet mountains in the moonlight",
-      "date": "2027-01-01",
-      "author": "Falcon Devs",
-      "category": "Team news",
-      "summary": "A place for the stories behind our scores and the projects we build together.",
-      "body": "Our Achievements page shows where we placed. Here, we’ll share what happened along the way, from the clue that unlocked a challenge to the first working demo of a project.\n\nHave a story from a competition, hackathon or startup project? Send the team a short recap and one lesson you’d like to pass on.",
-      "published": true
+  "images": {
+    "img1": {
+      "image": "blog/img1.svg",
+      "alt": "A falcon soaring over violet mountains in the moonlight"
+    },
+    "img2": {
+      "image": "blog/img2.svg",
+      "alt": "Mint command prompt on a retro computer"
+    },
+    "img3": {
+      "image": "blog/img3.svg",
+      "alt": "A ringed pink planet in a field of stars"
+    },
+    "img4": {
+      "image": "blog/img4.svg",
+      "alt": "A developer workspace looking out over a city at dusk"
+    },
+    "img5": {
+      "image": "blog/img5.svg",
+      "alt": "Golden championship trophy"
+    },
+    "img6": {
+      "image": "blog/img6.svg",
+      "alt": "Radio telescope receiving a signal"
+    },
+    "img7": {
+      "image": "blog/img7.svg",
+      "alt": "Neon city skyline under a setting sun"
+    },
+    "img8": {
+      "image": "blog/img8.svg",
+      "alt": "Mechanical keyboard with lilac and mint keys"
+    },
+    "img9": {
+      "image": "blog/img9.svg",
+      "alt": "Small rocket lifting off into space"
+    },
+    "img10": {
+      "image": "blog/img10.svg",
+      "alt": "Pine forest and turquoise aurora above a mountain ridge"
     }
-  ]
+  }
 }
