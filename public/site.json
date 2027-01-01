@@ -217,6 +217,10 @@
         "name": "community",
         "events": [
           {
+            "name": "Academic Programming Contest 2026",
+            "place": 1
+          },
+          {
             "name": "Raijin CTF 2026",
             "points": 2400
           }
@@ -275,6 +279,14 @@
       "Year"
     ],
     "results": [
+      {
+        "name": "Academic Programming Contest",
+        "year": 2026,
+        "category": "Programming",
+        "place": 1,
+        "result": "Champion",
+        "description": "Held at Holy Name University (HNU)."
+      },
       {
         "name": "DICT Hackathon",
         "year": 2024,
