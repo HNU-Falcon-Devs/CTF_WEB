@@ -105,7 +105,7 @@
           {
             "name": "Hack4Gov5 2026",
             "points": 200,
-            "individualPlace": null
+            "individualPlace": 14
           }
         ],
         "photo": "avatars/rocket.svg",
@@ -136,22 +136,22 @@
           {
             "name": "Hack4Gov5 2026",
             "points": 210,
-            "individualPlace": null
+            "individualPlace": 7
           },
           {
             "name": "Raijin CTF 2026",
             "points": 3300,
-            "individualPlace": null
+            "individualPlace": 31
           },
           {
             "name": "Hack.LU 2024",
             "points": 4300,
-            "individualPlace": null
+            "individualPlace": 50
           },
           {
             "name": "Asean StartQuest CTF Japan 2026",
             "points": 4500,
-            "individualPlace": null
+            "individualPlace": 40
           }
         ],
         "photo": "avatars/kestrel.svg",
@@ -182,7 +182,7 @@
           {
             "name": "Raijin CTF 2026",
             "points": 900,
-            "individualPlace": null
+            "individualPlace": 31
           }
         ],
         "photo": "avatars/rune.svg",
@@ -231,7 +231,7 @@
           {
             "name": "Raijin CTF 2026",
             "points": 2400,
-            "individualPlace": null
+            "individualPlace": 31
           }
         ],
         "photo": "avatars/echo.svg",
@@ -255,7 +255,7 @@
           {
             "name": "Raijin CTF 2026",
             "points": 100,
-            "individualPlace": null
+            "individualPlace": 31
           }
         ],
         "photo": "avatars/knight.svg",
