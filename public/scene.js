@@ -137,6 +137,24 @@ new IntersectionObserver(([entry])=>{
   cancelAnimationFrame(request)
   if(visible&&!paused)request=requestAnimationFrame(tick)
 }).observe(sky)
+// Keep mobile browser toolbar changes from moving every section during a swipe.
+const mobileLayout=matchMedia('(max-width:970px) and (pointer:coarse)')
+let layoutWidth
+function stabilizeHome(){
+  const home=$('#home')
+  if(!mobileLayout.matches){
+    if(layoutWidth!=null)home.style.removeProperty('height')
+    layoutWidth=null
+    return
+  }
+  if(layoutWidth===innerWidth)return
+  layoutWidth=innerWidth
+  home.style.removeProperty('height')
+  home.style.height=getComputedStyle(home).height
+}
+stabilizeHome()
+mobileLayout.addEventListener('change',stabilizeHome)
+addEventListener('resize',stabilizeHome)
 paint()
 pause(paused)
 motion.addEventListener('change',event=>pause(event.matches))
