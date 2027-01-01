@@ -7,6 +7,8 @@
     {
       "slug": "welcome-to-falcon-devs",
       "title": "Welcome to the Falcon Devs blog",
+      "image": "blog/falcon.svg",
+      "alt": "A falcon soaring over violet mountains in the moonlight",
       "date": "2027-01-01",
       "author": "Falcon Devs",
       "category": "Team news",

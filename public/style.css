@@ -165,7 +165,15 @@ main section#achievements{max-width:1280px;overflow-wrap:anywhere}
 }
 main section#blog{max-width:1080px;text-align:center}
 #blog>p{margin:12px auto 36px}
-.posts{display:grid;gap:16px;text-align:left}
+.posts{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:32px}
+.photo-card{position:relative;width:min(100%,276px);aspect-ratio:16/10;overflow:hidden;border-radius:12px;border:1px solid #9660dc;background:#140d22;box-shadow:0 6px 22px #08031280}
+.photo-card img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.photo-card:after{content:'⤢';position:absolute;right:9px;bottom:9px;width:27px;line-height:27px;border:1px solid #cca2ff88;border-radius:6px;background:#110b23d9;color:#f5eaff}
+.photo-card:is(:hover,:focus-visible){border-color:#e0bcff;box-shadow:0 0 22px #9946ff44}
+@media(prefers-reduced-motion:no-preference){.photo-card:is(:hover,:focus-visible) img{transform:scale(1.045)}}
+.blog-image{display:block;max-width:100%;max-height:62vh;object-fit:contain;margin:auto;border-radius:8px}
+.blog-image+.post-meta{margin-top:16px}
+@media(max-width:640px){.posts{gap:10px}.photo-card:not(:only-child){width:calc(50% - 5px)}}
 .post{position:relative;padding:clamp(18px,3vw,32px);background:#130d21ed;border:1px solid #513370;border-radius:10px;overflow-wrap:anywhere}
 .post:is(:hover,:focus-visible){border-color:var(--purple);background:#201331}
 .post:after{content:'↗';position:absolute;right:22px;top:20px;font-size:24px;color:var(--purple)}

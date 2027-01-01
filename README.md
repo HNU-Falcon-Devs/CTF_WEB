@@ -25,7 +25,11 @@ Open [localhost on port 8017](http://127.0.0.1:8017/). Use the server because op
 
 ## Publish a blog post
 
-Edit only [public/blog.json](public/blog.json). Duplicate an object inside `posts`, separate entries with commas, and change its fields. Give each post a unique lowercase slug using letters, digits and hyphens. Use YYYY-MM-DD dates and `\n\n` for paragraph breaks. The body is plain text. The newest five posts appear first.
+Add an image to `public/blog/` and an entry to `posts` in [public/blog.json](public/blog.json). The gallery shows six thumbnails at a time, newest first. Tap a thumbnail for the full image. An optional plain-text `body` displays below the full image. Use a unique lowercase slug with letters, digits and hyphens.
+
+```json
+{"slug":"team-day","title":"Team day","date":"2026-09-21","image":"blog/team-day.webp","alt":"The team at the campus showcase"}
+```
 
 Set `published` to `false` to hide a post from the site. The JSON is public, so keep private drafts elsewhere. Commit the file to your deployment branch to publish. Share a post with `/#blog/your-slug`. The Blog navigation label comes from the blog title.
 

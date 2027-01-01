@@ -170,7 +170,7 @@ function enableScramble(mode){
   for(const type of ['scroll','resize','pointerdown','keydown','blur'])window.addEventListener(type,clear,true)
 }
 function eventScores(data){
-  return data.achievements.results.map(event=>{
+  return [...data.achievements.results].sort((a,b)=>b.year-a.year).map(event=>{
     const participants=[]
     for(const member of data.team.members){
       const entry=member.events?.find(e=>e.name===event.name+' '+event.year)
@@ -331,18 +331,20 @@ function postMeta(parent,post){
   add(meta,'span',post.author)
 }
 function renderBlog(section,blog){
-  add(section,'p',blog.text)
+
   if(!blog.posts.length)return add(section,'p',blog.empty)
   const list=add(section,'div',null,'posts')
   const more=add(section,'button',blog.more,'more-posts')
   let index=0
   function next(){
-    for(const post of blog.posts.slice(index,index+5)){
-      const card=add(list,'a',null,'post')
+    for(const post of blog.posts.slice(index,index+6)){
+      const card=add(list,'a',null,'photo-card')
       card.href='#blog/'+post.slug
-      postMeta(card,post)
-      add(card,'h3',post.title)
-      add(card,'p',post.summary)
+      const image=add(card,'img')
+      image.alt=post.alt||post.title
+      image.loading='lazy'
+      image.decoding='async'
+      image.src=post.image
       index++
     }
     more.hidden=index===blog.posts.length
@@ -438,9 +440,17 @@ function build([data,blog]){
       const post=blog.posts.find(p=>'blog/'+p.slug===id)
       $('#blog').scrollIntoView({behavior:'instant'})
       if(post){
-        show(post.title,post.body)
-        postMeta(article,post)
-        article.prepend(article.lastElementChild)
+        article.replaceChildren()
+        const image=add(article,'img',null,'blog-image')
+        image.alt=post.alt||post.title
+        image.src=post.image
+        if(post.body){
+          postMeta(article,post)
+          add(article,'h3',post.title)
+          add(article,'p',post.body)
+        }
+        modal.showModal()
+        modal.scrollTop=0
         return
       }
       history.replaceState(null,'','#blog')
@@ -546,7 +556,7 @@ function build([data,blog]){
 async function loadBlog(){
   try{
     const blog=await fetch('blog.json',{cache:'no-cache'}).then(r=>r.json())
-    blog.posts=blog.posts.filter(p=>p?.published!==false&&p?.title&&p.body&&typeof p.slug==='string'&&/^[a-z0-9-]+$/.test(p.slug))
+    blog.posts=blog.posts.filter(p=>p?.published!==false&&p?.title&&p.image&&typeof p.slug==='string'&&/^[a-z0-9-]+$/.test(p.slug))
       .sort((a,b)=>String(b.date).localeCompare(String(a.date)))
     return blog
   }catch(error){
