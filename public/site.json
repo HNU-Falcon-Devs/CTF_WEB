@@ -141,10 +141,6 @@
             "points": 3300
           },
           {
-            "name": "Owasp Cebu 2025",
-            "points": 500
-          },
-          {
             "name": "TUCTF 2026",
             "points": 100
           },
@@ -318,14 +314,6 @@
         "category": "CTF"
       },
       {
-        "place": 7,
-        "name": "Owasp Cebu",
-        "year": 2025,
-        "points": null,
-        "url": "",
-        "category": "CTF"
-      },
-      {
         "place": 97,
         "name": "TUCTF",
         "year": 2026,
@@ -408,7 +396,7 @@
     "Responsible Disclosure": "Please report security concerns privately to our team email."
   },
   "status": "Active",
-  "pageTitle": "Falcon Devs — Organization Portfolio & Achievement Hub",
+  "pageTitle": "Falcon Devs",
   "projects": {
     "title": "Projects",
     "text": "Explore our applications, startup ideas and experiments.",
