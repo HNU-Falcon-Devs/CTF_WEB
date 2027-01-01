@@ -104,7 +104,8 @@
           },
           {
             "name": "Hack4Gov5 2026",
-            "points": 200
+            "points": 200,
+            "place": null
           }
         ],
         "photo": "avatars/rocket.svg",
@@ -118,7 +119,8 @@
         "name": "Ekzd",
         "events": [
           {
-            "name": "Hack4Gov5 2026"
+            "name": "Hack4Gov5 2026",
+            "place": null
           }
         ],
         "photo": "avatars/vega.svg",
@@ -133,19 +135,23 @@
         "events": [
           {
             "name": "Hack4Gov5 2026",
-            "points": 210
+            "points": 210,
+            "place": null
           },
           {
             "name": "Raijin CTF 2026",
-            "points": 3300
+            "points": 3300,
+            "place": null
           },
           {
             "name": "Hack.LU 2024",
-            "points": 4300
+            "points": 4300,
+            "place": null
           },
           {
             "name": "Asean StartQuest CTF Japan 2026",
-            "points": 4500
+            "points": 4500,
+            "place": null
           }
         ],
         "photo": "avatars/kestrel.svg",
@@ -159,7 +165,8 @@
         "name": "alexs",
         "events": [
           {
-            "name": "Hack4Gov5 2026"
+            "name": "Hack4Gov5 2026",
+            "place": null
           }
         ],
         "photo": "avatars/nova.svg",
@@ -174,7 +181,8 @@
         "events": [
           {
             "name": "Raijin CTF 2026",
-            "points": 900
+            "points": 900,
+            "place": null
           }
         ],
         "photo": "avatars/rune.svg",
@@ -217,11 +225,13 @@
             "place": 1
           },
           {
-            "name": "DICT Startup Challenge 2026"
+            "name": "DICT Startup Challenge 2026",
+            "place": null
           },
           {
             "name": "Raijin CTF 2026",
-            "points": 2400
+            "points": 2400,
+            "place": null
           }
         ],
         "photo": "avatars/echo.svg",
@@ -239,11 +249,13 @@
             "place": 1
           },
           {
-            "name": "DICT Startup Challenge 2026"
+            "name": "DICT Startup Challenge 2026",
+            "place": null
           },
           {
             "name": "Raijin CTF 2026",
-            "points": 100
+            "points": 100,
+            "place": null
           }
         ],
         "photo": "avatars/knight.svg",

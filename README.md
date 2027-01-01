@@ -65,7 +65,7 @@ Set `place` to the team rank. Leave `points` as `null` to sum member scores matc
 
 ### Add a team member
 
-The # column ranks recorded members by points for each event. Set a numeric `"place": 12` on a member's event to show the official competition rank instead.
+In `team.members[].events[]`, set `"place": 12` to display #12. Leave `"place": null` to calculate rank from recorded members’ points for that event. Both tables sort by rank, then newest year, with unranked entries last.
 
 Copy a profile inside `team.members` in [public/site.json](public/site.json). Separate profiles with commas. Change `team.text` when the sample roster has been replaced.
 

@@ -52,7 +52,8 @@ function showMember({name,role,bio,events=[],projects=[],awards=[]},avatar){
   let total=0
   for(const event of events){
     const row=body.insertRow()
-    add(row,'td',event.place?(event.internal?'Org #':'#')+event.place:'—').title=event.internal?'Rank among scoring members':'Individual placement'
+    const rank=add(row,'td',event.place?'#'+event.place:event.outcome==='Joined'?'Joined':'—')
+    if(event.place)rank.title=event.internal?'Rank among scoring members':'Individual placement'
     const cell=add(row,'th',event.name)
     cell.scope='row'
     add(cell,'small',[event.category,event.outcome,event.role,event.contribution,event.award].filter(Boolean).join(' · '))
@@ -169,10 +170,14 @@ function enableScramble(mode){
   })
   for(const type of ['scroll','resize','pointerdown','keydown','blur'])window.addEventListener(type,clear,true)
 }
+function placement(event){
+  return event.place>0?Number(event.place):Infinity
+}
+function byPlacement(a,b){
+  return placement(a)-placement(b)||b.year-a.year
+}
 function eventScores(data){
-  const placement=event=>event.place>0?Number(event.place):Infinity
-  const results=[...data.achievements.results]
-  results.sort((a,b)=>placement(a)-placement(b)||b.year-a.year)
+  const results=[...data.achievements.results].sort(byPlacement)
   return results.map(event=>{
     const participants=[]
     for(const member of data.team.members){
@@ -442,8 +447,10 @@ function build([data,blog]){
         const ahead=d.members.filter(m=>m.events?.some(e=>e.name===event.name&&e.points>event.points))
         const match=data.achievements.results.find(r=>r.name+' '+r.year===event.name)
         const outcome=match?.result||(match?.place?'Team #'+match.place:'')
-        return {category:match?.category||'CTF',outcome,...event,internal:event.place==null&&Number.isFinite(event.points),place:event.place??(Number.isFinite(event.points)?ahead.length+1:null)}
-      })
+        const internal=event.place==null&&Number.isFinite(event.points)
+        const year=match?.year??(Number(event.name.slice(-4))||0)
+        return {category:match?.category||'CTF',outcome,year,...event,internal,place:internal?ahead.length+1:event.place}
+      }).sort(byPlacement)
       const projects=data.projects.items.filter(p=>p.members?.includes(member.name)).map(p=>p.name)
       addMember(grid,{...member,events,projects})
     })
