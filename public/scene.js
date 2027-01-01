@@ -141,4 +141,7 @@ paint()
 pause(paused)
 motion.addEventListener('change',event=>pause(event.matches))
 let timer
-addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(paint,120)})
+new ResizeObserver(()=>{
+  clearTimeout(timer)
+  if(sky.width!==sky.clientWidth||sky.height!==sky.clientHeight)timer=setTimeout(paint,120)
+}).observe(sky)

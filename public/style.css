@@ -8,7 +8,7 @@
 body{margin:0;isolation:isolate;background:var(--ink);color:#fcfaff;font:15px/1.6 Consolas,monospace}
 /* Let the rock layer travel with About, then stick through the footer. */
 main{display:contents}
-.rocks{position:sticky;top:var(--bar);height:calc(100dvh - var(--bar));margin-bottom:calc(var(--bar) - 100dvh);z-index:-1;pointer-events:none;background:url(rocks.svg) repeat}
+.rocks{position:sticky;top:var(--bar);height:calc(100lvh - var(--bar));margin-bottom:calc(var(--bar) - 100lvh);z-index:-1;pointer-events:none;background:url(rocks.svg) repeat}
 .waiting .rocks{display:none}
 button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;transition:color .2s,background .2s,box-shadow .2s}
 button{background:none;border:0;padding:0}
@@ -245,9 +245,21 @@ form{display:flex;gap:10px;white-space:nowrap}
 :root{--bar:52px}
 header{gap:14px}
 #terminal{margin-left:auto}
-#menu{display:block;font-size:21px}
-nav{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--ink);padding:25px;flex-direction:column}
-nav.open{display:flex}
+#menu{display:block;font-size:21px;min-width:42px;min-height:44px}
+header nav{
+ position:absolute;top:100%;left:0;width:100%;max-height:calc(100dvh - var(--bar));
+ overflow-y:auto;overscroll-behavior:contain;flex-direction:column;gap:0;padding:10px 0 16px;
+ background:linear-gradient(#10091c,#080510);border-bottom:1px solid var(--edge);
+ box-shadow:0 14px 28px #05010966;visibility:hidden;pointer-events:none;
+ transform:translateY(-12px);opacity:0;
+}
+header nav a{flex:none;min-height:44px;display:grid;place-items:center;width:100%}
+header nav a.active:after{inset:auto calc(50% - 15px) 4px}
+header nav.open{visibility:visible;pointer-events:auto;transform:none;opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ header nav{transition:opacity .16s ease,transform .2s ease,visibility 0s .2s}
+ header nav.open{transition:opacity .2s ease,transform .28s cubic-bezier(.22,1,.36,1),visibility 0s}
+}
 }
 @media(max-width:650px){
 .brand{font-size:24px}.brand img{width:38px}
@@ -281,6 +293,7 @@ nav{gap:clamp(12px,1.5vw,26px);white-space:nowrap}
 #achievements .standings tr>:last-child{width:15%}
 #achievements .standings tr>:first-child{width:18%}
 #achievements .standings strong{max-width:100%}
+#achievements .standings .event-status{font:500 clamp(11px,1.2vw,13px)/1.4 system-ui,sans-serif;color:#d8c7ef;background:#b884ff14;border-radius:12px;padding:2px 6px}
 #achievements .standings [data-place="1"]:before{content:'🥇 '}
 #achievements .standings [data-place="2"]:before{content:'🥈 '}
 #achievements .standings [data-place="3"]:before{content:'🥉 '}

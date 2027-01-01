@@ -9,9 +9,9 @@
 <script defer src="scene.js"></script><script defer src="swarm.js"></script><script defer src="app.js"></script>
 </head><body class="waiting">
 <button id="enter" hidden aria-label="Play eagle intro"></button>
-<header><a class="brand" href="#home"><img src="logo.png" alt=""><span></span></a><nav></nav>
+<header><a class="brand" href="#home"><img src="logo.png" alt=""><span></span></a><nav id="navigation"></nav>
 <button id="terminal" aria-label="Open terminal"><b>&gt;_</b> <span></span></button>
-<button id="menu" aria-label="Menu">☰</button></header>
+<button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false">☰</button></header>
 <main>
 <section id="home">
 <canvas id="sky"></canvas><canvas id="woods"></canvas>

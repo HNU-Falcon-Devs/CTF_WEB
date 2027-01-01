@@ -243,7 +243,8 @@ function renderResults(container,data){
       if(category!==filters[0]&&category!==group)continue
       const row=body.insertRow()
       const rank=add(row.insertCell(),'strong',event.rank)
-      rank.dataset.place=event.place
+      if(event.place)rank.dataset.place=event.place
+      else rank.className='event-status'
       const name=add(row,'th')
       name.scope='row'
       add(name,'button',event.name+' ↗')
@@ -349,8 +350,24 @@ function build([data,blog]){
   document.querySelectorAll('.buttons span').forEach((s,i)=>s.textContent=data.actions[i])
   $('#terminal span').textContent=data.terminal
   $('#intro button').textContent=data.skip
-  $('#menu').onclick=()=>$('nav').classList.toggle('open')
-  $('nav').onclick=()=>$('nav').classList.remove('open')
+  const menu=$('#menu'),panel=$('nav')
+  function setMenu(open){
+    panel.classList.toggle('open',open)
+    menu.setAttribute('aria-expanded',String(open))
+    menu.textContent=open?'×':'☰'
+  }
+  menu.onclick=()=>setMenu(!panel.classList.contains('open'))
+  panel.onclick=()=>setMenu(false)
+  document.addEventListener('pointerdown',e=>{
+    if(panel.classList.contains('open')&&!panel.contains(e.target)&&!menu.contains(e.target))setMenu(false)
+  })
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&panel.classList.contains('open')){
+      setMenu(false)
+      menu.focus({preventScroll:true})
+    }
+  })
+  matchMedia('(max-width:970px)').addEventListener('change',()=>setMenu(false))
   const nav=ids.map((id,i)=>{
     const a=add($('nav'),'a',data.nav[i])
     a.href='#'+id
@@ -410,22 +427,29 @@ function build([data,blog]){
     return a
   })
   buildFooter(data)
+  const sections=ids.map(id=>$('#'+id))
+  let current=-1,navFrame=0
   function active(){
-    let index=ids.findLastIndex(id=>$('#'+id).getBoundingClientRect().top<=innerHeight*.4)
+    navFrame=0
+    const threshold=innerHeight*.4
+    let index=sections.findLastIndex(section=>section.getBoundingClientRect().top<=threshold)
     if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)index=ids.length-1
-    nav.forEach((a,i)=>a.classList.toggle('active',i===index))
+    if(index===current)return
+    nav[current]?.classList.remove('active')
+    nav[index]?.classList.add('active')
+    current=index
   }
-  addEventListener('scroll',active,{passive:true})
-  active()
-  function route(){
-    const id=location.hash.slice(1)
-    modal.close()
-    if(ids.includes(id))$('#'+id).scrollIntoView()
+  function scheduleActive(){
+    if(!navFrame)navFrame=requestAnimationFrame(active)
   }
   function reveal(){
     document.body.classList.remove('waiting')
-    addEventListener('hashchange',route)
-    route()
+    addEventListener('scroll',scheduleActive,{passive:true})
+    addEventListener('resize',scheduleActive)
+    addEventListener('hashchange',()=>{modal.close();setMenu(false)})
+    // Only resolve the initial hash here. Native links already scroll smoothly.
+    const target=sections[ids.indexOf(location.hash.slice(1))]
+    target?.scrollIntoView()
     active()
   }
   $('#terminal').onclick=()=>{
