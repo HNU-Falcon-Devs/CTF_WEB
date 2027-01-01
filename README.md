@@ -65,7 +65,7 @@ Set `place` to the team rank. Leave `points` as `null` to sum member scores matc
 
 ### Add a team member
 
-In `team.members[].events[]`, set `"place": 12` to display #12. Leave `"place": null` to calculate rank from recorded members’ points for that event. Both tables sort by rank, then newest year, with unranked entries last.
+In `team.members[].events[]`, set `"individualPlace": 12` to display #12. Leave it null for an unknown rank. Points and team placement never determine the individual rank. Both tables sort by rank, then newest year, with unranked entries last.
 
 Copy a profile inside `team.members` in [public/site.json](public/site.json). Separate profiles with commas. Change `team.text` when the sample roster has been replaced.
 
@@ -145,7 +145,7 @@ For `achievements.results`, set a numeric `place` for ranked events or a text `r
 }
 ```
 
-Add a matching entry to each participant’s `events`. The name must match the event name plus year. Individual points and place are optional. Without a recorded individual place, the profile shows a team-relative ranking for scored entries. Use the member’s `awards` array for standalone award names.
+Add a matching entry to each participant’s `events`. The name must match the event name plus year. Individual points and place are optional. Set `individualPlace` for a personal rank and `achievements.results[].place` for the team rank. Use the member’s `awards` array for standalone award names.
 
 ```json
 {"name":"Campus Demo Day 2026","role":"Presenter","contribution":"Led the live demo","award":"Best Speaker"}

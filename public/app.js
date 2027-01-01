@@ -43,7 +43,7 @@ function showMember({name,role,bio,events=[],projects=[],awards=[]},avatar){
   }
   const table=add(article,'table',null,'scores')
   const header=table.createTHead().insertRow()
-  add(header,'th','#').scope='col'
+  add(header,'th','Rank').scope='col'
   add(header,'th','Events joined ('+events.length+')').scope='col'
   add(header,'th','Points').scope='col'
   const body=table.createTBody()
@@ -52,8 +52,7 @@ function showMember({name,role,bio,events=[],projects=[],awards=[]},avatar){
   let total=0
   for(const event of events){
     const row=body.insertRow()
-    const rank=add(row,'td',event.place?'#'+event.place:event.outcome==='Joined'?'Joined':'—')
-    if(event.place)rank.title=event.internal?'Rank among scoring members':'Individual placement'
+    add(row,'td',event.place?'#'+event.place:'—').title='Individual placement'
     const cell=add(row,'th',event.name)
     cell.scope='row'
     add(cell,'small',[event.category,event.outcome,event.role,event.contribution,event.award].filter(Boolean).join(' · '))
@@ -444,12 +443,10 @@ function build([data,blog]){
     })
     d.members?.forEach(member=>{
       const events=(member.events||[]).map(event=>{
-        const ahead=d.members.filter(m=>m.events?.some(e=>e.name===event.name&&e.points>event.points))
         const match=data.achievements.results.find(r=>r.name+' '+r.year===event.name)
-        const outcome=match?.result||(match?.place?'Team #'+match.place:'')
-        const internal=event.place==null&&Number.isFinite(event.points)
+        const outcome=match?.place?'Team #'+match.place:match?.result
         const year=match?.year??(Number(event.name.slice(-4))||0)
-        return {category:match?.category||'CTF',outcome,year,...event,internal,place:internal?ahead.length+1:event.place}
+        return {category:match?.category||'CTF',outcome,year,...event,place:event.individualPlace}
       }).sort(byPlacement)
       const projects=data.projects.items.filter(p=>p.members?.includes(member.name)).map(p=>p.name)
       addMember(grid,{...member,events,projects})

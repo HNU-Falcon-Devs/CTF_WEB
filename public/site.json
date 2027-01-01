@@ -86,7 +86,7 @@
         "events": [
           {
             "name": "DICT Hackathon 2024",
-            "place": 1
+            "individualPlace": 1
           }
         ],
         "socials": {
@@ -100,12 +100,12 @@
         "events": [
           {
             "name": "Startup Weekend Bohol 2025",
-            "place": 1
+            "individualPlace": 1
           },
           {
             "name": "Hack4Gov5 2026",
             "points": 200,
-            "place": null
+            "individualPlace": null
           }
         ],
         "photo": "avatars/rocket.svg",
@@ -120,7 +120,7 @@
         "events": [
           {
             "name": "Hack4Gov5 2026",
-            "place": null
+            "individualPlace": null
           }
         ],
         "photo": "avatars/vega.svg",
@@ -136,22 +136,22 @@
           {
             "name": "Hack4Gov5 2026",
             "points": 210,
-            "place": null
+            "individualPlace": null
           },
           {
             "name": "Raijin CTF 2026",
             "points": 3300,
-            "place": null
+            "individualPlace": null
           },
           {
             "name": "Hack.LU 2024",
             "points": 4300,
-            "place": null
+            "individualPlace": null
           },
           {
             "name": "Asean StartQuest CTF Japan 2026",
             "points": 4500,
-            "place": null
+            "individualPlace": null
           }
         ],
         "photo": "avatars/kestrel.svg",
@@ -166,7 +166,7 @@
         "events": [
           {
             "name": "Hack4Gov5 2026",
-            "place": null
+            "individualPlace": null
           }
         ],
         "photo": "avatars/nova.svg",
@@ -182,7 +182,7 @@
           {
             "name": "Raijin CTF 2026",
             "points": 900,
-            "place": null
+            "individualPlace": null
           }
         ],
         "photo": "avatars/rune.svg",
@@ -197,7 +197,7 @@
         "events": [
           {
             "name": "Startup Weekend Bohol Women Edition 2026",
-            "place": 3
+            "individualPlace": 3
           }
         ],
         "photo": "avatars/flame.svg",
@@ -222,16 +222,16 @@
         "events": [
           {
             "name": "Academic Programming Contest 2026",
-            "place": 1
+            "individualPlace": 1
           },
           {
             "name": "DICT Startup Challenge 2026",
-            "place": null
+            "individualPlace": null
           },
           {
             "name": "Raijin CTF 2026",
             "points": 2400,
-            "place": null
+            "individualPlace": null
           }
         ],
         "photo": "avatars/echo.svg",
@@ -246,16 +246,16 @@
         "events": [
           {
             "name": "30th Philippine Statistics Quiz 2026",
-            "place": 1
+            "individualPlace": 1
           },
           {
             "name": "DICT Startup Challenge 2026",
-            "place": null
+            "individualPlace": null
           },
           {
             "name": "Raijin CTF 2026",
             "points": 100,
-            "place": null
+            "individualPlace": null
           }
         ],
         "photo": "avatars/knight.svg",
