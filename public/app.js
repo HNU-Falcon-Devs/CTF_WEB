@@ -117,7 +117,7 @@ function enableScramble(mode){
     layer.replaceChildren()
   }
   document.addEventListener('pointerover',event=>{
-    if(event.pointerType!=='mouse'||event.buttons||motion.matches)return
+    if(event.pointerType!=='mouse'||event.buttons||motion.matches||event.target.closest('.event-pages'))return
     const target=event.target.closest(targets)
     if(!target||target===current||target.closest('#intro,#enter')||target.querySelector('canvas'))return
     clear()
@@ -235,12 +235,40 @@ function renderResults(container,data){
   for(const label of columns)add(titles,'th',label).scope='col'
   const body=table.createTBody()
   const empty=add(container,'p','No events recorded in this category yet.')
+  const pages=add(container,'div',null,'event-pages')
+  pages.setAttribute('role','navigation')
+  pages.setAttribute('aria-label',title+' pages')
+  const pageSize=8
+  let matches=[]
   function select(category){
     for(const item of controls.children)item.setAttribute('aria-pressed',String(item.textContent===category))
-    body.replaceChildren()
-    for(const event of events){
+    matches=events.filter(event=>{
       const group=filters.slice(1,-1).includes(event.category)?event.category:filters.at(-1)
-      if(category!==filters[0]&&category!==group)continue
+      return category===filters[0]||category===group
+    })
+    const count=Math.ceil(matches.length/pageSize)
+    pages.replaceChildren()
+    pages.hidden=count<=1
+    if(count>1){
+      for(let n=1;n<=count;n++){
+        const button=add(pages,'button',n)
+        button.setAttribute('aria-label','Page '+n+' of '+count)
+        button.onclick=()=>{
+          if(button.hasAttribute('aria-current'))return
+          showPage(n)
+          body.querySelector('button').focus({preventScroll:true})
+          controls.scrollIntoView({block:'start'})
+        }
+      }
+    }
+    showPage(1)
+  }
+  function showPage(page){
+    pages.querySelector('[aria-current]')?.removeAttribute('aria-current')
+    pages.children[page-1]?.setAttribute('aria-current','page')
+    body.replaceChildren()
+    const start=(page-1)*pageSize
+    for(const event of matches.slice(start,start+pageSize)){
       const row=body.insertRow()
       const rank=add(row.insertCell(),'strong',event.rank)
       if(event.place)rank.dataset.place=event.place
