@@ -410,14 +410,60 @@
   "pageTitle": "Falcon Devs",
   "projects": {
     "title": "Projects",
-    "text": "Explore our applications, startup ideas and experiments.",
+    "text": "What we build for student organizations, campus events and competitions at Holy Name University.",
     "items": [
       {
-        "name": "Falcon Devs Portfolio",
-        "category": "Web Development",
-        "description": "Our organization website connects member profiles with competition results, projects and blog posts. The team can publish updates by editing JSON.",
-        "url": "https://github.com/HNU-Falcon-Devs/CTF_WEB",
-        "linkLabel": "View source",
+        "name": "CSG Portal Concept",
+        "category": "Student Government",
+        "icon": "web",
+        "description": "An unofficial prototype that explores how students could find public information from their student government.",
+        "url": "https://github.com/HNU-Falcon-Devs/csg-portal",
+        "linkLabel": "View on GitHub",
+        "members": []
+      },
+      {
+        "name": "HNU DASH Web",
+        "category": "Web App",
+        "icon": "eye",
+        "description": "Organizers can set up events and assign staff. Students can check their attendance and dispute a result.",
+        "url": "https://github.com/HNU-Falcon-Devs/hnu-dash-web",
+        "linkLabel": "View on GitHub",
+        "members": []
+      },
+      {
+        "name": "HNU DASH Backend",
+        "category": "Backend",
+        "icon": "board",
+        "description": "This service checks permissions and matches QR scans against event rosters to determine attendance.",
+        "url": "https://github.com/HNU-Falcon-Devs/hnu-dash-backend",
+        "linkLabel": "View on GitHub",
+        "members": []
+      },
+      {
+        "name": "HNU DASH Mobile",
+        "category": "Android App",
+        "icon": "phone",
+        "description": "Event staff can scan QR codes on Android and save scans offline for upload when they reconnect.",
+        "url": "https://github.com/HNU-Falcon-Devs/hnu-dash-mobile",
+        "linkLabel": "View on GitHub",
+        "members": []
+      },
+      {
+        "name": "SYComP OMS",
+        "category": "Organization Management",
+        "icon": "chip",
+        "description": "An officer management system for the Society of Young Computer Professionals at Holy Name University.",
+        "url": "https://github.com/HNU-Falcon-Devs/SYComP-Officer-Management-System",
+        "linkLabel": "View on GitHub",
+        "members": []
+      },
+      {
+        "name": "HACK4HNU",
+        "category": "Cybersecurity",
+        "icon": "lock",
+        "description": "Teams solve capture-the-flag challenges in a browser over a local network during competitions, workshops and classes.",
+        "url": "https://github.com/HNU-Falcon-Devs/HACK4HNU",
+        "linkLabel": "View on GitHub",
         "members": []
       }
     ]

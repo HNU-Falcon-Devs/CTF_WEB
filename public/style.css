@@ -299,7 +299,15 @@ nav{gap:clamp(12px,1.5vw,26px);white-space:nowrap}
 #achievements .standings [data-place="3"]:before{content:'🥉 '}
 #achievements .results>p{margin:0;padding:24px}
 #projects>p{text-align:center;margin-inline:auto}
-.project-list{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr))}
+main section#projects{max-width:1280px}
+.project-list{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.project-list .post{display:flex;flex-direction:column;padding:clamp(18px,2vw,26px)}
+.project-list strong{display:flex;align-items:center;gap:10px;font-size:13px}
+.project-list .pixel-icon{width:36px;height:36px}
+.project-list .pixel-icon:before{transform:scale(.75)}
+.project-list .post .link{align-self:flex-start;margin-top:auto;padding-top:22px;font-size:14px}
+@media(max-width:980px){.project-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.project-list{grid-template-columns:1fr}}
 .project-list h3{margin:14px 0 8px}
 .project-list .post:after{display:none}
 .project-list .link,.resources a{display:inline-block;color:var(--purple);margin-top:16px}

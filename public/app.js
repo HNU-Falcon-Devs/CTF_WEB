@@ -262,11 +262,18 @@ function renderProjects(section,d){
   const list=add(section,'div',null,'project-list')
   for(const project of d.items){
     const card=add(list,'div',null,'post')
-    add(card,'strong',project.category)
+    const label=add(card,'strong',project.category)
+    if(project.icon){
+      const icon=add(label,'span',null,'pixel-icon')
+      icon.dataset.icon=project.icon
+      icon.setAttribute('aria-hidden','true')
+      label.prepend(icon)
+    }
     add(card,'h3',project.name)
     add(card,'p',project.description)
     if(project.members?.length)add(card,'p',project.members.join(' · '))
-    resource(card,project.linkLabel||'View project',project.url)
+    const link=resource(card,project.linkLabel||'View project',project.url)
+    if(link)link.setAttribute('aria-label',project.name+' — '+link.textContent)
   }
 }
 function recruitment(section,d){
