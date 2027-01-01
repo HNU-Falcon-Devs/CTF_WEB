@@ -44,13 +44,13 @@ Edit [public/site.json](public/site.json), save it, and refresh the preview. Eve
 | --- | --- | --- |
 | Team identity | `name`, `tagline`, `prompt` | Plain text |
 | Mouse hover | `hoverEffect` | Use `binary` for 0s and 1s, `hex` for hexadecimal, or `off` to disable. Reduced motion skips this effect. |
-| Navigation | `nav` | Keep all seven labels (Blog is inserted automatically) in their current order |
+| Navigation | `nav` | Keep all six labels (Blog is inserted automatically) in their current order |
 | Categories | `about.disciplineTitle`, `about.disciplines` | Each entry has a name, description, and icon. Choose `lock`, `web`, `bug`, `eye`, `search`, `chip`, `image`, `phone`, or `board` |
-| Recruitment | `join.skills`, `join.benefits`, `join.applyUrl` | Use [title, description] pairs for requirements and strings for benefits. Leave the application URL blank to use Contact, or supply an HTTPS form link. |
+| Recruitment | `join.skills`, `join.benefits`, `join.applyUrl` | Use [title, description] pairs for requirements and strings for benefits. Leave the application URL blank to show just the contact links, or supply an HTTPS form link. |
 | Team profiles | `team.members` | One profile object per member, in display order |
 | Competition history | `achievements.results` | One object per event. See the example below |
 | Event table | `achievements.columns` | Rank, event name, year and points labels |
-| Contact details | `contact.email`, `contact.links` | Use full HTTPS links. Leave unused links blank |
+| Contact details | `join.email`, `join.links` | Use full HTTPS links. Leave unused links blank |
 | Footer | `footer`, `legal`, `status` | Policy text and team status |
 
 ### Add a competition
@@ -119,7 +119,7 @@ Open **Terminal** and type `help` to list commands. The terminal reads site cont
 
 Before publishing, replace the sample roster, results, and `team@example.com`. Review the social links and footer policies.
 
-1. [Import HNU-Falcon-Devs/CTF_WEB into Vercel](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2FHNU-Falcon-Devs%2FCTF_WEB).
+1. [Import HNU-Falcon-Devs/falconDevsWebsite into Vercel](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2FHNU-Falcon-Devs%2FfalconDevsWebsite).
 2. Keep the repository root as the project root. Select **Other** for the framework preset and leave the build command empty.
 3. Confirm the output directory is `public`, as configured in [vercel.json](vercel.json). No environment variables are required.
 4. Deploy and open the deployment URL in a fresh tab. Test the eagle, audio, homepage fade, and the contact link.

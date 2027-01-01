@@ -18,8 +18,7 @@
     "Members",
     "Achievements",
     "Projects",
-    "Join Us",
-    "Contact"
+    "Connect"
   ],
   "about": {
     "title": "About Falcon Devs",
@@ -351,8 +350,8 @@
     ]
   },
   "join": {
-    "title": "Join Falcon Devs",
-    "text": "Tell us what you want to build, design or research. You can also join a team for a hackathon, startup pitch or CTF.",
+    "title": "Connect with Falcon Devs",
+    "text": "Want to join the team, collaborate on a project or sponsor an event? Tell us what you have in mind.",
     "needs": "What we need",
     "offers": "What you get",
     "apply": "Apply Now",
@@ -376,20 +375,16 @@
       "Practice for competitions and pitch events",
       "Get feedback on prototypes and research",
       "Share your work on the organization blog"
-    ]
-  },
-  "contact": {
-    "title": "Get In Touch",
-    "prompt": "ping falcon --contact",
-    "text": "For membership, collaborations and sponsorship inquiries, reach out below.",
+    ],
     "email": "team@example.com",
     "links": {
       "CTFtime": "",
       "GitHub": "https://github.com/HNU-Falcon-Devs",
-      "Repository": "https://github.com/HNU-Falcon-Devs/CTF_WEB",
+      "Repository": "https://github.com/HNU-Falcon-Devs/falconDevsWebsite",
       "X": "",
       "LinkedIn": ""
-    }
+    },
+    "details": "Membership details"
   },
   "footer": {
     "columns": [

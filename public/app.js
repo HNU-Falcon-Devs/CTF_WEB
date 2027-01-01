@@ -1,4 +1,4 @@
-const ids=['home','about','team','achievements','projects','blog','join','contact']
+const ids=['home','about','team','achievements','projects','blog','join']
 const modal=$('dialog'),article=$('article'),intro=$('#intro'),sound=$('audio')
 function add(parent,tag,text,cls){
   const el=document.createElement(tag)
@@ -278,35 +278,22 @@ function renderProjects(section,d){
 }
 function recruitment(section,d){
   add(section,'p',d.text)
-  const panels=add(section,'div',null,'panels')
-  function panel(title,icon,rows,icons){
-    const box=add(panels,'div',null,'panel')
-    const heading=add(box,'h3')
-    add(heading,'i',icon)
-    heading.append('$ '+title)
-    for(const [i,item] of rows.entries()){
-      const row=add(box,'div',null,'perk')
-      add(row,'i',icons[i]||'✦').setAttribute('aria-hidden','true')
-      const copy=add(row,'div')
+  const details=add(section,'details')
+  add(details,'summary',d.details)
+  for(const [title,items] of [[d.needs,d.skills],[d.offers,d.benefits]]){
+    add(details,'strong',title)
+    const list=add(details,'ul')
+    for(const item of items){
+      const row=add(list,'li')
       if(Array.isArray(item)){
-        add(copy,'h4',item[0])
-        copy.append(item[1])
-      }else copy.append(item)
+        add(row,'strong',item[0]+' · ')
+        row.append(item[1])
+      }else row.textContent=item
     }
   }
-  panel(d.needs,'⌘',d.skills,['ϟ','⌨','◎'])
-  panel(d.offers,'★',d.benefits,['⚑','⚔','◈','↗'])
-  const apply=link(section,d.apply+'  →',/^https:\/\//i.test(d.applyUrl)?d.applyUrl:'#contact')
-  apply.className='apply'
-  apply.rel='noreferrer'
-}
-function contactPanel(section,d){
-  const box=add(section,'div',null,'ping')
-  add(box,'strong','$ ')
-  box.append(d.prompt)
-  add(box,'p','→ '+d.text)
-  if(d.email)link(section,'✉ '+d.email,'mailto:'+d.email).className='email'
   const links=add(section,'div',null,'networks')
+  if(/^https:\/\//i.test(d.applyUrl))link(links,d.apply,d.applyUrl).className='apply'
+  if(d.email)link(links,'✉ '+d.email,'mailto:'+d.email).className='email'
   for(const [name,url] of Object.entries(d.links)){
     if(!/^https:\/\//i.test(url))continue
     const a=link(links,name,url)
@@ -326,7 +313,7 @@ function buildFooter(data){
   })
   ids.slice(1).forEach((id,i)=>link(i<5?quick:community,data.nav[i+1],'#'+id))
   for(const a of document.querySelectorAll('.networks a'))social.append(a.cloneNode(true))
-  if(data.contact.email)link(social,data.contact.email,'mailto:'+data.contact.email)
+  if(data.join.email)link(social,data.join.email,'mailto:'+data.join.email)
   for(const [title,body] of Object.entries(data.legal))add(legal,'button',title).onclick=()=>show(title,body)
   const bottom=add(footer,'div',null,'copyright')
   add(bottom,'span','© '+new Date().getFullYear()+' '+data.name+'. '+data.footer.rights)
@@ -392,9 +379,11 @@ function build([data,blog]){
       renderBlog(section,d)
       return a
     }
-    if(id==='join'||id==='contact'){
-      if(id==='join')recruitment(section,d)
-      else contactPanel(section,d)
+    if(id==='join'){
+      const box=add(section,'div',null,'join-box')
+      box.id='contact'
+      box.append(title)
+      recruitment(box,d)
       return a
     }
     add(section,'p',d.text)
@@ -453,9 +442,9 @@ function build([data,blog]){
     document.body.classList.remove('waiting')
     addEventListener('scroll',scheduleActive,{passive:true})
     addEventListener('resize',scheduleActive)
-    addEventListener('hashchange',()=>{modal.close();setMenu(false)})
+    addEventListener('hashchange',()=>{modal.close();setMenu(false);scheduleActive()})
     // Only resolve the initial hash here. Native links already scroll smoothly.
-    const target=sections[ids.indexOf(location.hash.slice(1))]
+    const target=location.hash==='#contact'?$('#contact'):sections[ids.indexOf(location.hash.slice(1))]
     target?.scrollIntoView()
     active()
   }
@@ -472,7 +461,8 @@ function build([data,blog]){
     input.focus()
     form.onsubmit=e=>{
       e.preventDefault()
-      const cmd=input.value.trim().toLowerCase()
+      const command=input.value.trim().toLowerCase()
+      const cmd=['connect','contact'].includes(command)?'join':command
       input.value=''
       if(cmd==='exit')return modal.close()
       if(cmd==='clear'){log.textContent='';return}

@@ -194,28 +194,19 @@ main section#blog{max-width:1080px;text-align:center}
 .post:is(:hover,:focus-visible){border-color:var(--purple);background:#201331}
 .post:after{content:'↗';position:absolute;right:22px;top:20px;font-size:24px;color:var(--purple)}
 .post p{margin:6px 0 0;font:15px/1.55 system-ui,sans-serif}
-main section#join,main section#contact{text-align:center;max-width:1280px}
-#join p{max-width:68ch;margin:16px auto 58px}
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
-.panel,.ping{background:#140e20de;border:1px solid #50316d;border-radius:13px;padding:clamp(20px,2.4vw,34px)}
-.panel h3,.perk{display:flex;align-items:center;gap:14px}
-.panel h3{color:var(--purple);text-transform:uppercase;font-size:16px;letter-spacing:1px;margin-bottom:28px}
-.panel i{display:grid;place-items:center;flex:none;width:33px;height:33px;background:#ac60fc17;color:var(--purple);border:1px solid #57387d;border-radius:7px;font:20px monospace}
-.panel h3 i{width:41px;height:41px}
-.perk{margin-top:21px;color:#c9bbd9;font-size:14px;line-height:1.75}
-.perk h4{color:var(--purple);margin:0 0 3px}
-.panel:first-child .perk{align-items:flex-start}
-.panel:last-child .perk:first-of-type{color:var(--purple)}
-.apply,.email,.networks a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--purple);border-radius:6px}
-.apply{margin-top:42px;padding:15px 52px;background:var(--purple);color:#160922;font-weight:bold;box-shadow:0 0 26px #ae5bff40;white-space:pre}
-.apply:hover{color:#160922;background:#dbb5ff}
-.ping{max-width:510px;margin:40px auto;text-align:left;padding:18px 22px;color:#ddcfea;border-radius:8px}
-.ping p{font-size:14px;margin:6px 0 0}
-.email{font-size:19px;overflow-wrap:anywhere}
-.networks{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:44px}
-.networks a{border:1px solid #68409b;padding:12px 24px;min-width:165px;background:#100a1cbf;gap:10px}
-.networks a:before{content:'↗'}
-.networks a:hover{background:#35194e;border-color:var(--purple)}
+main section#join{max-width:850px;padding-block:30px 44px}
+.join-box{padding:clamp(18px,3vw,30px);text-align:center;overflow-wrap:anywhere;scroll-margin-top:20px}
+.join-box h2{font:normal clamp(32px,4vw,44px)/1 Jersey}
+.join-box p{max-width:56ch;margin:10px auto;font:14px/1.5 system-ui,sans-serif}
+.join-box details{font-size:14px;max-width:54ch;margin:auto;text-align:left}
+.join-box summary{cursor:pointer;padding:7px 0;color:var(--purple);text-align:center}
+.join-box ul{margin:4px 0 10px;padding-left:20px;color:#cdc1dd}
+.networks{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.networks a{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;min-height:40px;padding:5px 12px;border:1px solid #68409b;border-radius:6px;color:var(--purple)}
+.networks .link:before{content:'↗'}
+.networks a:first-child{background:var(--purple);color:#160922;font-weight:bold}
+.networks a:hover{background:#35194e;color:white;border-color:var(--purple)}
 footer{max-width:none;display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:36px 22px;background:#130e20e8;padding:56px max(5%,calc((100% - 1260px)/2));color:#c2b7ce;font:14px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
 footer img{width:52px}
 footer p{margin:8px 0;max-width:23ch}
@@ -230,10 +221,6 @@ footer a,footer button{display:block;text-align:left;margin:8px 0}
  footer p{max-width:none}
 }
 @media(max-width:540px){
- main section#join,main section#contact{padding-block:54px}
- #join p{margin-bottom:30px}
- .networks{gap:10px}
- .networks a{min-width:0;flex:1;padding:12px}
  footer{font-size:13px;gap:24px 12px}
 }
 dialog{width:min(640px,94vw);padding:38px;color:white;overflow-wrap:anywhere}
