@@ -117,7 +117,7 @@ Open **Terminal** and type `help` to list commands. The terminal reads site cont
 
 ## Deploy on Vercel
 
-Before publishing, replace the sample roster, results, and `team@example.com`. Review the social links and footer policies.
+Before publishing, verify the roster, results, and contact address `falcondevs@gmail.com`. Review the social links and footer policies.
 
 1. [Import HNU-Falcon-Devs/falconDevsWebsite into Vercel](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2FHNU-Falcon-Devs%2FfalconDevsWebsite).
 2. Keep the repository root as the project root. Select **Other** for the framework preset and leave the build command empty.
